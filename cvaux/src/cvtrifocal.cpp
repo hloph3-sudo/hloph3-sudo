@@ -210,8 +210,8 @@ int icvComputeProjectMatrices6Points( CvMat* points1,CvMat* points2,CvMat* point
     }
 
     if( projMatr1->cols != 4 || projMatr2->cols != 4 || projMatr3->cols != 4 ||
-        !(projMatr1->rows == 3 && projMatr2->rows == 3 && projMatr3->rows == 3) &&
-        !(projMatr1->rows == 9 && projMatr2->rows == 9 && projMatr3->rows == 9) )
+        (!(projMatr1->rows == 3 && projMatr2->rows == 3 && projMatr3->rows == 3) &&
+         !(projMatr1->rows == 9 && projMatr2->rows == 9 && projMatr3->rows == 9)) )
     {
         CV_ERROR( CV_StsUnmatchedSizes, "Size of project matrix must be 3x4 or 9x4 (for 3 matrices)" );
     }

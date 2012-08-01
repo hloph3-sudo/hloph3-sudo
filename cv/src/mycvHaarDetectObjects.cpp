@@ -455,7 +455,7 @@ isqrt(int x)
 
 #define NEXT(n, i)  (((n) + (i)/(n)) >> 1)
 
-unsigned int isqrt1(int number) {
+unsigned int isqrt1(unsigned int number) {
 	unsigned int n  = 1;
 	unsigned int n1 = NEXT(n, number);
 	

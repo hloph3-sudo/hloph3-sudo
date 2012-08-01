@@ -167,7 +167,6 @@ icvMakeScanlines( CvMatrix3 * matrix,
 
     icvMakeScanlinesLengths( scanlines_2, *numlines, lens_2 );
 
-    matrix = matrix;
     return CV_NO_ERR;
 
 
@@ -359,7 +358,7 @@ icvGetCoefficientDefault( CvMatrix3 * matrix,
         curr += 4;
     }
 
-    matrix = matrix;
+    (void)matrix; // unused;
     return CV_NO_ERR;
 
 }                               /* icvlGetCoefficientDefault */
@@ -1485,6 +1484,7 @@ icvGetCoefficientStereo( CvMatrix3 * matrix,
     r_radius = (float) sqrt( (double)MAX( MAX( radius1, radius2 ), MAX( radius3, radius4 )));
 
     if( l_start_end[0] == 2 && r_start_end[0] == 2 )
+    {
 
         if( l_radius > r_radius )
         {
@@ -1516,6 +1516,7 @@ icvGetCoefficientStereo( CvMatrix3 * matrix,
 
             return error;
         }                       /* if */
+    }
 
     if( l_start_end[0] == 2 )
     {

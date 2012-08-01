@@ -2183,7 +2183,7 @@ void FindLineForEpiline(    CvSize imageSize,
                             CvPoint2D32f *start,CvPoint2D32f *end,
                             int* result)
 {
-    result = result;
+    (void) result; // unused
     CvPoint2D32f frameBeg;
 
     CvPoint2D32f frameEnd;

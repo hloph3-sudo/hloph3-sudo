@@ -1660,9 +1660,9 @@ icvLMedS7( int *points1, int *points2, CvMatrix3 * matrix )
     CvStatus error = CV_NO_ERR;
 
 /*    int         amount; */
-    matrix = matrix;
-    points1 = points1;
-    points2 = points2;
+    (void)matrix;   // unused
+    (void)points1;  // unused
+    (void)points2;  // unused
 
 /*    error = cs_Point7( points1, points2, matrix ); */
 /*    error = icvPoint7    ( points1, points2, matrix,&amount ); */

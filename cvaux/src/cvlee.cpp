@@ -2119,6 +2119,7 @@ int _cvConstructExtSites(CvVoronoiDiagramInt* pVoronoiDiagram,
                          int orientation,
                          T type)
 { 
+    (void)type; // unused
     const double angl_eps = 0.03;
     CvSeq* SiteSeq = pVoronoiDiagram->SiteSeq;
     CvSeq* NodeSeq = pVoronoiDiagram->NodeSeq;
@@ -2263,6 +2264,7 @@ int _cvConstructIntSites(CvVoronoiDiagramInt* pVoronoiDiagram,
                                  int orientation,
                                  T type)
 { 
+    (void)type; // unused
     const double angl_eps = 0.03;
     float min_x = (float)999999999;
     CvSeq* SiteSeq = CurrSiteSeq;
@@ -2393,7 +2395,7 @@ int _cvConstructIntSites(CvVoronoiDiagramInt* pVoronoiDiagram,
     if(SiteTemp.next_site==NULL)
         return 0;
 
-    if(NReflexSite < 3 && CurrContourSeq->total > 2 || NReflexSite < 2)
+    if((NReflexSite < 3 && CurrContourSeq->total > 2) || NReflexSite < 2)
         return 0;
 
     pSite->node2 = SiteTemp.next_site->node1;
@@ -3079,7 +3081,7 @@ static int _cvFindOppositSiteCW(pCvVoronoiHole pHole, CvVoronoiDiagramInt* pVoro
     pCvVoronoiEdge pEdge_right = &Edge_right;
 
     CvVoronoiEdgeInt Edge = {NULL,pNode,pSite_right,NULL,NULL,NULL,NULL,NULL};
-    CvVoronoiEdgeInt Edge_cur = {NULL,NULL,NULL,NULL,NULL,NULL,NULL};
+    CvVoronoiEdgeInt Edge_cur = {NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL};
     pCvVoronoiEdge pEdge = &Edge;
     
     float radius1, radius2,dist1, dist2;
@@ -3133,8 +3135,8 @@ static int _cvFindOppositSiteCCW(pCvVoronoiHole pHole,CvVoronoiDiagramInt* pVoro
     pCvVoronoiEdge pEdge_left = &Edge_left;
     pCvVoronoiEdge pEdge_right = pSite_right->edge1->prev_edge;
 
-    CvVoronoiEdgeInt Edge = {NULL,pNode,pSite_left,NULL,NULL,NULL,NULL};
-    CvVoronoiEdgeInt Edge_cur = {NULL,NULL,NULL,NULL,NULL,NULL,NULL};
+    CvVoronoiEdgeInt Edge = {NULL,pNode,pSite_left,NULL,NULL,NULL,NULL,NULL};
+    CvVoronoiEdgeInt Edge_cur = {NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL};
     pCvVoronoiEdge pEdge = &Edge;
     
     double dist1, dist2;
@@ -3897,8 +3899,8 @@ float _cvPar_OpenLineIntersection(pCvVoronoiEdge pEdge1,
 
     
     float q = RayPoint1_img.y - pEdge1->parabola->a*RayPoint1_img.x*RayPoint1_img.x;
-    if(pEdge2->site->node1 == pEdge2->site->node2 && q < 0 ||
-        pEdge2->site->node1 != pEdge2->site->node2 && q > 0)
+    if((pEdge2->site->node1 == pEdge2->site->node2 && q < 0) ||
+       (pEdge2->site->node1 != pEdge2->site->node2 && q > 0))
         return -1;
 
     float c2 = pEdge1->parabola->a*Direction_img.x;
@@ -3984,15 +3986,15 @@ float _cvPar_CloseLineIntersection(pCvVoronoiEdge pEdge1,
     if(Radius == -1)
     {
          q = RayPoint1_img.y - pEdge1->parabola->a*RayPoint1_img.x*RayPoint1_img.x;
-         if(pEdge2->site->node1 == pEdge2->site->node2 && q < 0 ||
-            pEdge2->site->node1 != pEdge2->site->node2 && q > 0)
+         if((pEdge2->site->node1 == pEdge2->site->node2 && q < 0) ||
+            (pEdge2->site->node1 != pEdge2->site->node2 && q > 0))
                 return -1;
     }
     if(Radius == -2)
     {
          q = RayPoint2_img.y - pEdge1->parabola->a*RayPoint2_img.x*RayPoint2_img.x;
-        if(pEdge2->site->node1 == pEdge2->site->node2 && q < 0 ||
-            pEdge2->site->node1 != pEdge2->site->node2 && q > 0)
+        if((pEdge2->site->node1 == pEdge2->site->node2 && q < 0) ||
+           (pEdge2->site->node1 != pEdge2->site->node2 && q > 0))
                 return -1;
     }
 
