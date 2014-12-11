@@ -62,7 +62,7 @@ static const float icvAtanTab[8] = { 0.f + _CV_ATAN_CF2, 90.f - _CV_ATAN_CF2,
 };
 
 static const int icvAtanSign[8] =
-    { 0, 0x80000000, 0x80000000, 0, 0x80000000, 0, 0, 0x80000000 };
+    { 0, (int)0x80000000, (int)0x80000000, 0, (int)0x80000000, 0, 0, (int)0x80000000 };
 
 CV_IMPL float
 cvFastArctan( float y, float x )
