@@ -325,7 +325,7 @@ CvBoostTree::find_split_ord_class( CvDTreeNode* node, int vi )
 
 
 #define CV_CMP_NUM_PTR(a,b) (*(a) < *(b))
-static CV_IMPLEMENT_QSORT_EX( icvSortDblPtr, double*, CV_CMP_NUM_PTR, int )
+static CV_IMPLEMENT_QSORT_EX( icvSortDblPtr, double*, CV_CMP_NUM_PTR, int );
 
 CvDTreeSplit*
 CvBoostTree::find_split_cat_class( CvDTreeNode* node, int vi )
@@ -1209,7 +1209,7 @@ CvBoost::update_weights( CvBoostTree* tree )
 }
 
 
-static CV_IMPLEMENT_QSORT_EX( icvSort_64f, double, CV_LT, int )
+static CV_IMPLEMENT_QSORT_EX( icvSort_64f, double, CV_LT, int );
 
 
 void

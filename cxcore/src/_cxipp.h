@@ -59,15 +59,16 @@ IPCVAPI_EX( CvStatus, icvCvt_32f64f, "ippsConvert_32f64f",
 IPCVAPI_EX( CvStatus, icvCvt_64f32f, "ippsConvert_64f32f",
             CV_PLUGINS1(CV_PLUGIN_IPPS), ( const double* src, float* dst, int len ))
 
+// NOLINT: clang-tidy adds parenthese around 'arrtype'.
 #define IPCV_COPYSET( flavor, arrtype, scalartype )                                 \
 IPCVAPI_EX( CvStatus, icvCopy##flavor, "ippiCopy" #flavor,                          \
                                     CV_PLUGINS1(CV_PLUGIN_IPPI),                    \
                                    ( const arrtype* src, int srcstep,               \
-                                     arrtype* dst, int dststep, CvSize size,        \
+                                     arrtype* dst, int dststep, CvSize size,  /* NOLINT */ \
                                      const uchar* mask, int maskstep ))             \
 IPCVAPI_EX( CvStatus, icvSet##flavor, "ippiSet" #flavor,                            \
                                     0/*CV_PLUGINS1(CV_PLUGIN_OPTCV)*/,              \
-                                  ( arrtype* dst, int dststep,                      \
+                                  ( arrtype* dst, int dststep,      /* NOLINT */    \
                                     const uchar* mask, int maskstep,                \
                                     CvSize size, const arrtype* scalar ))
 
@@ -222,18 +223,19 @@ IPCV_DEF_MEAN_SDV( 64f, double )
 
 //////////////////////////////////// MinMaxIndx /////////////////////////////////////////
 
+// NOLINT: clang-tidy adds parentheses around 'extrtype'.
 #define IPCV_DEF_MIN_MAX_LOC( flavor, srctype, extrtype, plugin ) \
 IPCVAPI_EX( CvStatus, icvMinMaxIndx_##flavor##_C1R,             \
 "ippiMinMaxIndx_" #flavor "_C1R", plugin,                       \
 ( const srctype* img, int imgstep,                              \
-  CvSize size, extrtype* minVal, extrtype* maxVal,              \
+  CvSize size, extrtype* minVal, extrtype* maxVal, /* NOLINT */ \
   CvPoint* minLoc, CvPoint* maxLoc ))                           \
                                                                 \
 IPCVAPI_EX( CvStatus, icvMinMaxIndx_##flavor##_C1MR,            \
 "ippiMinMaxIndx_" #flavor "_C1MR", plugin,                      \
 ( const srctype* img, int imgstep,                              \
   const uchar* mask, int maskStep,                              \
-  CvSize size, extrtype* minVal, extrtype* maxVal,              \
+  CvSize size, extrtype* minVal, extrtype* maxVal, /* NOLINT */ \
   CvPoint* minLoc, CvPoint* maxLoc ))
 
 IPCV_DEF_MIN_MAX_LOC( 8u, uchar, float, CV_PLUGINS1(CV_PLUGIN_IPPCV) )
@@ -430,7 +432,7 @@ IPCVAPI_EX( CvStatus, icvAbsDiff_##flavor##_C1R,            \
 "ippiAbsDiff_" #flavor "_C1R", CV_PLUGINS1(CV_PLUGIN_IPPCV),\
 ( const arrtype* src1, int srcstep1,                        \
   const arrtype* src2, int srcstep2,                        \
-  arrtype* dst, int dststep, CvSize size ))
+  arrtype* dst, int dststep, CvSize size ))  /* NOLINT */
 
 IPCV_ABS_DIFF( 8u, uchar )
 IPCV_ABS_DIFF( 16u, ushort )
@@ -447,18 +449,18 @@ IPCV_ABS_DIFF( 64f, double )
 IPCVAPI_EX( CvStatus, icvCompare_##flavor##_C1R,                                    \
             "ippiCompare_" #flavor "_C1R", CV_PLUGINS1(CV_PLUGIN_IPPI),             \
             ( const arrtype* src1, int srcstep1, const arrtype* src2, int srcstep2, \
-              arrtype* dst, int dststep, CvSize size, int cmp_op ))                 \
+              arrtype* dst, int dststep, CvSize size, int cmp_op ))  /* NOLINT */   \
 IPCVAPI_EX( CvStatus, icvCompareC_##flavor##_C1R,                                   \
             "ippiCompareC_" #flavor "_C1R", CV_PLUGINS1(CV_PLUGIN_IPPI),            \
             ( const arrtype* src1, int srcstep1, arrtype scalar,                    \
-              arrtype* dst, int dststep, CvSize size, int cmp_op ))                 \
+              arrtype* dst, int dststep, CvSize size, int cmp_op ))  /* NOLINT */   \
 IPCVAPI_EX( CvStatus, icvThreshold_GT_##flavor##_C1R,                               \
             "ippiThreshold_GT_" #flavor "_C1R", CV_PLUGINS1(CV_PLUGIN_IPPI),        \
-            ( const arrtype* pSrc, int srcstep, arrtype* pDst, int dststep,         \
+            ( const arrtype* pSrc, int srcstep, arrtype* pDst, int dststep, /* NOLINT */ \
               CvSize size, arrtype threshold ))                                     \
 IPCVAPI_EX( CvStatus, icvThreshold_LT_##flavor##_C1R,                               \
             "ippiThreshold_LT_" #flavor "_C1R", CV_PLUGINS1(CV_PLUGIN_IPPI),        \
-            ( const arrtype* pSrc, int srcstep, arrtype* pDst, int dststep,         \
+            ( const arrtype* pSrc, int srcstep, arrtype* pDst, int dststep, /* NOLINT */ \
               CvSize size, arrtype threshold ))
 IPCV_CMP( uchar, 8u )
 IPCV_CMP( short, 16s )
@@ -474,30 +476,30 @@ IPCV_CMP( float, 32f )
 #define IPCV_PIX_PLANE( flavor, arrtype )                                           \
 IPCVAPI_EX( CvStatus, icvCopy_##flavor##_C2P2R,                                     \
     "ippiCopy_" #flavor "_C2P2R", 0/*CV_PLUGINS1(CV_PLUGIN_IPPI)*/,                 \
-    ( const arrtype* src, int srcstep, arrtype** dst, int dststep, CvSize size ))   \
+    ( const arrtype* src, int srcstep, arrtype** dst, int dststep, CvSize size )) /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvCopy_##flavor##_C3P3R,                                     \
     "ippiCopy_" #flavor "_C3P3R", CV_PLUGINS1(CV_PLUGIN_IPPI),                      \
-    ( const arrtype* src, int srcstep, arrtype** dst, int dststep, CvSize size ))   \
+    ( const arrtype* src, int srcstep, arrtype** dst, int dststep, CvSize size ))  /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvCopy_##flavor##_C4P4R,                                     \
     "ippiCopy_" #flavor "_C4P4R", CV_PLUGINS1(CV_PLUGIN_IPPI),                      \
-    ( const arrtype* src, int srcstep, arrtype** dst, int dststep, CvSize size ))   \
+    ( const arrtype* src, int srcstep, arrtype** dst, int dststep, CvSize size ))  /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvCopy_##flavor##_CnC1CR,                                    \
     "ippiCopy_" #flavor "_CnC1CR", 0/*CV_PLUGINS1(CV_PLUGIN_OPTCV)*/,               \
-    ( const arrtype* src, int srcstep, arrtype* dst, int dststep,                   \
+    ( const arrtype* src, int srcstep, arrtype* dst, int dststep,    /* NOLINT */   \
       CvSize size, int cn, int coi ))                                               \
 IPCVAPI_EX( CvStatus, icvCopy_##flavor##_C1CnCR,                                    \
     "ippiCopy_" #flavor "_CnC1CR", 0/*CV_PLUGINS1(CV_PLUGIN_OPTCV)*/,               \
-    ( const arrtype* src, int srcstep, arrtype* dst, int dststep,                   \
+    ( const arrtype* src, int srcstep, arrtype* dst, int dststep,    /* NOLINT */   \
       CvSize size, int cn, int coi ))                                               \
 IPCVAPI_EX( CvStatus, icvCopy_##flavor##_P2C2R,                                     \
     "ippiCopy_" #flavor "_P2C2R", 0/*CV_PLUGINS1(CV_PLUGIN_IPPI)*/,                 \
-    ( const arrtype** src, int srcstep, arrtype* dst, int dststep, CvSize size ))   \
+    ( const arrtype** src, int srcstep, arrtype* dst, int dststep, CvSize size ))  /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvCopy_##flavor##_P3C3R,                                     \
     "ippiCopy_" #flavor "_P3C3R", CV_PLUGINS1(CV_PLUGIN_IPPI),                      \
-    ( const arrtype** src, int srcstep, arrtype* dst, int dststep, CvSize size ))   \
+    ( const arrtype** src, int srcstep, arrtype* dst, int dststep, CvSize size ))  /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvCopy_##flavor##_P4C4R,                                     \
     "ippiCopy_" #flavor "_P4C4R", CV_PLUGINS1(CV_PLUGIN_IPPI),                      \
-    ( const arrtype** src, int srcstep, arrtype* dst, int dststep, CvSize size ))
+    ( const arrtype** src, int srcstep, arrtype* dst, int dststep, CvSize size )) /* NOLINT */
 
 IPCV_PIX_PLANE( 8u, uchar )
 IPCV_PIX_PLANE( 16s, ushort )

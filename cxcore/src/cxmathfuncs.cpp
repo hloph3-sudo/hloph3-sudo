@@ -272,10 +272,11 @@ IPCVAPI_IMPL( CvStatus, icvInvSqrt_64f, (const double *src, double *dst, int len
 }
 
 
+// NOLINT: clang-tidy adds parentheses around 'magtype'.
 #define ICV_DEF_SQR_MAGNITUDE_FUNC(flavor, arrtype, magtype)\
 static CvStatus CV_STDCALL                                  \
 icvSqrMagnitude_##flavor(const arrtype* x, const arrtype* y,\
-                         magtype* mag, int len)             \
+                         magtype* mag, int len) /* NOLINT */\
 {                                                           \
     int i;                                                  \
                                                             \
@@ -1657,7 +1658,7 @@ CV_IMPL void cvLog( const CvArr* srcarr, CvArr* dstarr )
 
 #define ICV_DEF_IPOW_OP( flavor, arrtype, worktype, cast_macro )                    \
 static CvStatus CV_STDCALL                                                          \
-icvIPow_##flavor( const arrtype* src, arrtype* dst, int len, int power )            \
+icvIPow_##flavor( const arrtype* src, arrtype* dst, int len, int power ) /* NOLINT */ \
 {                                                                                   \
     int i;                                                                          \
                                                                                     \

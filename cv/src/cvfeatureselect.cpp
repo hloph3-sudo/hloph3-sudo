@@ -42,7 +42,7 @@
 
 #define  cmp_features( f1, f2 )  (*(f1) > *(f2))
 
-static CV_IMPLEMENT_QSORT( icvSortFeatures, int *, cmp_features )
+static CV_IMPLEMENT_QSORT( cvFindFeatures, int *, cmp_features );
 
 CV_IMPL void
 cvGoodFeaturesToTrack( const void* image, void* eigImage, void* tempImage,
@@ -182,7 +182,7 @@ cvGoodFeaturesToTrack( const void* image, void* eigImage, void* tempImage,
         }
     }
 
-    icvSortFeatures( ptr_data, k, 0 );
+    cvFindFeatures( ptr_data, k, 0 );
 
     /* select the strongest features */
     for( i = 0; i < k; i++ )

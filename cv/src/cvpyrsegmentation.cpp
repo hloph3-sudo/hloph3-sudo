@@ -117,7 +117,7 @@ static void icvMaxRoi1( _CvRect16u *max_rect, int x, int y );
 
 #define _CV_CHECK( icvFun )                                             \
   {                                                                     \
-    if( icvFun != CV_OK )                                               \
+    if( (icvFun) != CV_OK )                                               \
      goto M_END;                                                        \
   }
 

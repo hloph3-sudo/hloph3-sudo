@@ -53,7 +53,7 @@ typedef struct Seg
 Seg;
 
 #define UP 1
-#define DOWN -1             
+#define DOWN (-1)             
 
 #define PUSH(Y,IL,IR,IPL,IPR,FL) {  stack[StIn].y=(ushort)(Y); \
                                     stack[StIn].l=(ushort)(IL); \
@@ -64,12 +64,12 @@ Seg;
                                     StIn++; }
 
 #define POP(Y,IL,IR,IPL,IPR,FL)  {  StIn--; \
-                                    Y=stack[StIn].y; \
-                                    IL=stack[StIn].l; \
-                                    IR=stack[StIn].r;\
-                                    IPL=stack[StIn].Prevl; \
-                                    IPR=stack[StIn].Prevr; \
-                                    FL=stack[StIn].fl; }
+                                    (Y)=stack[StIn].y; \
+                                    (IL)=stack[StIn].l; \
+                                    (IR)=stack[StIn].r;\
+                                    (IPL)=stack[StIn].Prevl; \
+                                    (IPR)=stack[StIn].Prevr; \
+                                    (FL)=stack[StIn].fl; }
 
 
 #define DIFF(p1,p2) ((unsigned)((p1)[0] - (p2)[0] + d_lw)<=Interval && \

@@ -67,7 +67,7 @@
 
 #define ICV_IMPL_RAND_BITS( flavor, arrtype, cast_macro )               \
 static CvStatus CV_STDCALL                                              \
-icvRandBits_##flavor##_C1R( arrtype* arr, int step, CvSize size,        \
+icvRandBits_##flavor##_C1R( arrtype* arr, int step, CvSize size,         /* NOLINT */ \
                             uint64* state, const int* param )           \
 {                                                                       \
     uint64 temp = *state;                                               \
@@ -149,7 +149,7 @@ icvRandBits_##flavor##_C1R( arrtype* arr, int step, CvSize size,        \
 
 #define ICV_IMPL_RAND( flavor, arrtype, worktype, cast_macro1, cast_macro2 )\
 static CvStatus CV_STDCALL                                              \
-icvRand_##flavor##_C1R( arrtype* arr, int step, CvSize size,            \
+icvRand_##flavor##_C1R( arrtype* arr, int step, CvSize size,             /* NOLINT */ \
                         uint64* state, const double* param )            \
 {                                                                       \
     uint64 temp = *state;                                               \
@@ -339,7 +339,7 @@ icvRandn_0_1_32f_C1R( float* arr, int len, uint64* state )
 
 #define ICV_IMPL_RANDN( flavor, arrtype, worktype, cast_macro1, cast_macro2 )   \
 static CvStatus CV_STDCALL                                                      \
-icvRandn_##flavor##_C1R( arrtype* arr, int step, CvSize size,                   \
+icvRandn_##flavor##_C1R( arrtype* arr, int step, CvSize size,    /* NOLINT */   \
                          uint64* state, const double* param )                   \
 {                                                                               \
     float buffer[RAND_BUF_SIZE];                                                \

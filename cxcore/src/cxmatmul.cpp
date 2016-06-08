@@ -127,13 +127,13 @@ static CvStatus CV_STDCALL                                                  \
 icvGEMMSingleMul_##flavor( const arrtype* a_data, size_t a_step,            \
                          const arrtype* b_data, size_t b_step,              \
                          const arrtype* c_data, size_t c_step,              \
-                         arrtype* d_data, size_t d_step,                    \
+                         arrtype* d_data, size_t d_step,    /* NOLINT */    \
                          CvSize a_size, CvSize d_size,                      \
                          double alpha, double beta, int flags )             \
 {                                                                           \
     int i, j, k, n = a_size.width, m = d_size.width, drows = d_size.height; \
     const arrtype *_a_data = a_data, *_b_data = b_data, *_c_data = c_data;  \
-    arrtype* a_buf = 0;                                                     \
+    arrtype* a_buf = 0;                /* NOLINT */                         \
     size_t a_step0, a_step1, c_step0, c_step1, t_step;                      \
                                                                             \
     a_step /= sizeof(a_data[0]);                                            \
@@ -160,7 +160,7 @@ icvGEMMSingleMul_##flavor( const arrtype* a_data, size_t a_step,            \
                                                                             \
     if( n == 1 ) /* external product */                                     \
     {                                                                       \
-        arrtype* b_buf = 0;                                                 \
+        arrtype* b_buf = 0;         /* NOLINT */                            \
                                                                             \
         if( a_step > 1 )                                                    \
         {                                                                   \
@@ -313,7 +313,7 @@ icvGEMMSingleMul_##flavor( const arrtype* a_data, size_t a_step,            \
     }                                                                       \
     else                                                                    \
     {                                                                       \
-        worktype* d_buf = (worktype*)cvStackAlloc(m*sizeof(d_buf[0]));      \
+        worktype* d_buf = (worktype*)cvStackAlloc(m*sizeof(d_buf[0]));  /* NOLINT */ \
                                                                             \
         for( i = 0; i < drows; i++, _a_data += a_step0,                     \
                                             _c_data += c_step0,             \
@@ -372,12 +372,12 @@ icvGEMMSingleMul_##flavor( const arrtype* a_data, size_t a_step,            \
 static CvStatus CV_STDCALL                                          \
 icvGEMMBlockMul_##flavor( const arrtype* a_data, size_t a_step,     \
                         const arrtype* b_data, size_t b_step,       \
-                        worktype* d_data, size_t d_step,            \
+                        worktype* d_data, size_t d_step, /* NOLINT */ \
                         CvSize a_size, CvSize d_size, int flags )   \
 {                                                                   \
     int i, j, k, n = a_size.width, m = d_size.width;                \
     const arrtype *_a_data = a_data, *_b_data = b_data;             \
-    arrtype* a_buf = 0;                                             \
+    arrtype* a_buf = 0;                /* NOLINT */                 \
     size_t a_step0, a_step1, t_step;                                \
     int do_acc = flags & 16;                                        \
                                                                     \
@@ -485,7 +485,7 @@ icvGEMMBlockMul_##flavor( const arrtype* a_data, size_t a_step,     \
 static CvStatus CV_STDCALL                                          \
 icvGEMMStore_##flavor( const arrtype* c_data, size_t c_step,        \
                        const worktype* d_buf, size_t d_buf_step,    \
-                       arrtype* d_data, size_t d_step, CvSize d_size,\
+                       arrtype* d_data, size_t d_step, CvSize d_size, /* NOLINT */ \
                        double alpha, double beta, int flags )       \
 {                                                                   \
     const arrtype* _c_data = c_data;                                \
@@ -1442,10 +1442,10 @@ for( i = 0; i < size.width; i++, src += 4, dst += dst_cn )          \
                                  _cast_macro1_, _cast_macro2_, cn  )\
 static CvStatus CV_STDCALL                                          \
 icvTransform_##flavor( const arrtype* src, int srcstep,             \
-                       arrtype* dst, int dststep, CvSize size,      \
+                       arrtype* dst, int dststep, CvSize size, /* NOLINT */ \
                        const double* mat, int dst_cn )              \
 {                                                                   \
-    srcstep = srcstep/sizeof(src[0]) - size.width*cn;               \
+    srcstep = srcstep/sizeof(src[0]) - size.width*(cn);             \
     dststep = dststep/sizeof(dst[0]) - size.width*dst_cn;           \
     for( ; size.height--; src += srcstep, dst += dststep )          \
     {                                                               \
@@ -1462,7 +1462,7 @@ icvTransform_##flavor( const arrtype* src, int srcstep,             \
                                  _cast_macro1_, _cast_macro2_, cn  )\
 static CvStatus CV_STDCALL                                          \
 icvDiagTransform_##flavor( const arrtype* src, int srcstep,         \
-                       arrtype* dst, int dststep, CvSize size,      \
+                       arrtype* dst, int dststep, CvSize size,  /* NOLINT */  \
                        const double* mat )                          \
 {                                                                   \
     srcstep /= sizeof(src[0]);                                      \
@@ -1927,7 +1927,7 @@ cvTransform( const CvArr* srcarr, CvArr* dstarr,
 #define ICV_PERSPECTIVE_TRANSFORM_FUNC_2( flavor, arrtype )                             \
 static CvStatus CV_STDCALL                                                              \
 icvPerspectiveTransform_##flavor##_C2R( const arrtype* src, int srcstep,                \
-                                        arrtype* dst, int dststep,                      \
+                                        arrtype* dst, int dststep,        /* NOLINT */   \
                                         CvSize size, const double* mat )                \
 {                                                                                       \
     int i;                                                                              \
@@ -1962,7 +1962,7 @@ icvPerspectiveTransform_##flavor##_C2R( const arrtype* src, int srcstep,        
 #define ICV_PERSPECTIVE_TRANSFORM_FUNC_3( flavor, arrtype )                             \
 static CvStatus CV_STDCALL                                                              \
 icvPerspectiveTransform_##flavor##_C3R( const arrtype* src, int srcstep,                \
-                                             arrtype* dst, int dststep,                 \
+                                             arrtype* dst, int dststep,     /* NOLINT */ \
                                              CvSize size, const double* mat )           \
 {                                                                                       \
     int i;                                                                              \
@@ -2176,7 +2176,7 @@ cvPerspectiveTransform( const CvArr* srcarr, CvArr* dstarr, const CvMat* mat )
 static CvStatus CV_STDCALL                                                  \
 icvMulAddC_##flavor( const arrtype* src1, int srcstep1,                     \
                       const arrtype* src2, int srcstep2,                    \
-                      arrtype* dst, int dststep, CvSize size,               \
+                      arrtype* dst, int dststep, CvSize size,  /* NOLINT */ \
                       const scalartype* scalar )                            \
 {                                                                           \
     entry(scalartype);                                                      \
@@ -2378,8 +2378,8 @@ static void  icvInitDotProductShiftedTable( CvFuncTable* tabfl, CvFuncTable* tab
 static CvStatus CV_STDCALL                                                              \
 icvExtProductShifted_##flavor##_C1R( const srctype* vec, int vecstep,                   \
                                      const avgtype* avg, int avgstep,                   \
-                                     avgtype* dst, int dststep,                         \
-                                     CvSize size, avgtype* tempbuf )                    \
+                                     avgtype* dst, int dststep,         /* NOLINT */    \
+                                     CvSize size, avgtype* tempbuf )    /* NOLINT */    \
 {                                                                                       \
     int x, y, dstsize = size.width * size.height;                                       \
                                                                                         \
@@ -2852,14 +2852,14 @@ cvMahalanobis( const CvArr* srcAarr, const CvArr* srcBarr, CvArr* matarr )
 #define ICV_DEF_MULTRANS_R_FUNC( flavor, srctype, dsttype, load_macro )         \
 static CvStatus CV_STDCALL                                                      \
 icvMulTransposedR_##flavor( const srctype* src, int srcstep,                    \
-                       dsttype* dst, int dststep,                               \
+                       dsttype* dst, int dststep,             /* NOLINT */      \
                        const dsttype* delta, int deltastep,                     \
                        CvSize size, int delta_cols, double scale )              \
 {                                                                               \
     int i, j, k;                                                                \
-    dsttype* tdst = dst;                                                        \
-    dsttype* col_buf = 0;                                                       \
-    dsttype* delta_buf = 0;                                                     \
+    dsttype* tdst = dst;              /* NOLINT */                              \
+    dsttype* col_buf = 0;             /* NOLINT */                              \
+    dsttype* delta_buf = 0;           /* NOLINT */                              \
     int local_alloc = 0;                                                        \
     int buf_size = size.height*sizeof(dsttype);                                 \
                                                                                 \
@@ -2990,12 +2990,12 @@ icvMulTransposedR_##flavor( const srctype* src, int srcstep,                    
 #define ICV_DEF_MULTRANS_L_FUNC( flavor, srctype, dsttype, load_macro )         \
 static CvStatus CV_STDCALL                                                      \
 icvMulTransposedL_##flavor( const srctype* src, int srcstep,                    \
-                            dsttype* dst, int dststep,                          \
-                            dsttype* delta, int deltastep,                      \
+                            dsttype* dst, int dststep,         /* NOLINT */     \
+                            dsttype* delta, int deltastep,     /* NOLINT */     \
                             CvSize size, int delta_cols, double scale )         \
 {                                                                               \
     int i, j, k;                                                                \
-    dsttype* tdst = dst;                                                        \
+    dsttype* tdst = dst;                                   /* NOLINT */         \
                                                                                 \
     srcstep /= sizeof(src[0]); dststep /= sizeof(dst[0]);                       \
     deltastep /= sizeof(delta[0]);                                              \
@@ -3017,7 +3017,7 @@ icvMulTransposedL_##flavor( const srctype* src, int srcstep,                    
             }                                                                   \
     else                                                                        \
     {                                                                           \
-        dsttype* row_buf = 0;                                                   \
+        dsttype* row_buf = 0;                    /* NOLINT */                   \
         int local_alloc = 0;                                                    \
         int buf_size = size.width*sizeof(dsttype);                              \
         dsttype delta_buf[4];                                                   \
@@ -3227,7 +3227,7 @@ cvMulTransposed( const CvArr* srcarr, CvArr* dstarr,
 static CvStatus CV_STDCALL                                              \
 icvDotProduct_##flavor##_C1R( const arrtype* src1, int step1,           \
                               const arrtype* src2, int step2,           \
-                              CvSize size, sumtype* _sum )              \
+                              CvSize size, sumtype* _sum ) /* NOLINT */ \
 {                                                                       \
     sumtype sum = 0;                                                    \
     step1 /= sizeof(src1[0]); step2 /= sizeof(src2[0]);                 \

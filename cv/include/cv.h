@@ -145,7 +145,7 @@ CVAPI(void) cvWatershed( const CvArr* image, CvArr* markers );
 CVAPI(void) cvInpaint( const CvArr* src, const CvArr* inpaint_mask,
                        CvArr* dst, double inpaintRange, int flags );
 
-#define CV_SCHARR -1
+#define CV_SCHARR (-1)
 #define CV_MAX_SOBEL_KSIZE 7
 
 /* Calculates an image derivative using generalized Sobel
@@ -891,7 +891,7 @@ CV_INLINE  void  cvCalcHist( IplImage** image, CvHistogram* hist,
 /* Calculates back project */
 CVAPI(void)  cvCalcArrBackProject( CvArr** image, CvArr* dst,
                                    const CvHistogram* hist );
-#define  cvCalcBackProject(image, dst, hist) cvCalcArrBackProject((CvArr**)image, dst, hist)
+#define  cvCalcBackProject(image, dst, hist) cvCalcArrBackProject((CvArr**)(image), dst, hist)
 
 
 /* Does some sort of template matching but compares histograms of
@@ -900,7 +900,7 @@ CVAPI(void)  cvCalcArrBackProjectPatch( CvArr** image, CvArr* dst, CvSize range,
                                         CvHistogram* hist, int method,
                                         double factor );
 #define  cvCalcBackProjectPatch( image, dst, range, hist, method, factor ) \
-     cvCalcArrBackProjectPatch( (CvArr**)image, dst, range, hist, method, factor )
+     cvCalcArrBackProjectPatch( (CvArr**)(image), dst, range, hist, method, factor )
 
 
 /* calculates probabilistic density (divides one histogram by another) */

@@ -647,7 +647,7 @@ struct CvPair32s32f
 
 
 #define CV_DTREE_CAT_DIR(idx,subset) \
-    (2*((subset[(idx)>>5]&(1 << ((idx) & 31)))==0)-1)
+    (2*(((subset)[(idx)>>5]&(1 << ((idx) & 31)))==0)-1)
 
 struct CvDTreeSplit
 {

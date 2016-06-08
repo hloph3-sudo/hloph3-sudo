@@ -136,8 +136,8 @@ cvWatershed( const CvArr* srcarr, CvArr* dstarr )
             q[idx].last = 0;        \
         node->next = free_node;     \
         free_node = node;           \
-        mofs = node->mask_ofs;      \
-        iofs = node->img_ofs;       \
+        (mofs) = node->mask_ofs;      \
+        (iofs) = node->img_ofs;       \
     }
 
     #define c_diff(ptr1,ptr2,diff)      \
@@ -145,9 +145,9 @@ cvWatershed( const CvArr* srcarr, CvArr* dstarr )
         db = abs((ptr1)[0] - (ptr2)[0]);\
         dg = abs((ptr1)[1] - (ptr2)[1]);\
         dr = abs((ptr1)[2] - (ptr2)[2]);\
-        diff = ws_max(db,dg);           \
-        diff = ws_max(diff,dr);         \
-        assert( 0 <= diff && diff <= 255 ); \
+        (diff) = ws_max(db,dg);           \
+        (diff) = ws_max(diff,dr);         \
+        assert( 0 <= (diff) && (diff) <= 255 ); \
     }
 
     CV_CALL( src = cvGetMat( srcarr, &sstub ));

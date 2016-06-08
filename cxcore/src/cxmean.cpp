@@ -158,7 +158,7 @@
 /////////////////////////////////////// exit macros //////////////////////////////////////
 
 #define ICV_MEAN_EXIT_COMMON()          \
-    double scale = pix ? 1./pix : 0
+    double scale = pix ? 1./pix : 0  /* NOLINT */
 
 #define ICV_MEAN_EXIT_C1( tmp )         \
     ICV_MEAN_EXIT_COMMON();             \

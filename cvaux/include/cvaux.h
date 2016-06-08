@@ -767,8 +767,8 @@ CvSeq* cvMorphContours( const CvSeq* contour1, const CvSeq* contour2,
 *                                    Texture Descriptors                                 *
 \****************************************************************************************/
 
-#define CV_GLCM_OPTIMIZATION_NONE                   -2
-#define CV_GLCM_OPTIMIZATION_LUT                    -1
+#define CV_GLCM_OPTIMIZATION_NONE                   (-2)
+#define CV_GLCM_OPTIMIZATION_LUT                    (-1)
 #define CV_GLCM_OPTIMIZATION_HISTOGRAM              0
 
 #define CV_GLCMDESC_OPTIMIZATION_ALLOWDOUBLENEST    10

@@ -202,7 +202,7 @@ CvNextEdgeType;
 
 
 /* Defines for Distance Transform */
-#define CV_DIST_USER    -1  /* User defined distance */
+#define CV_DIST_USER    (-1)  /* User defined distance */
 #define CV_DIST_L1      1   /* distance = |x1-x2| + |y1-y2| */
 #define CV_DIST_L2      2   /* the simple euclidean distance */
 #define CV_DIST_C       3   /* distance = max(|x1-x2|,|y1-y2|) */
