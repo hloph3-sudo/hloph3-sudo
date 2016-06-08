@@ -82,9 +82,9 @@ typedef struct CvLCMData
 
 #define _CV_READ_SEQ_ELEM( elem, reader, type )                       \
 {                                                              \
-    assert( (reader).seq->elem_size == sizeof(*elem));         \
-    elem = (type)(reader).ptr;                                 \
-    CV_NEXT_SEQ_ELEM( sizeof(*elem), reader )                  \
+    assert( (reader).seq->elem_size == sizeof(*(elem)));         \
+    (elem) = (type)(reader).ptr;                                 \
+    CV_NEXT_SEQ_ELEM( sizeof(*(elem)), reader )                  \
 }
 
 #define _CV_IS_SITE_REFLEX( SITE )  ((SITE) ->node[0] == (SITE) ->node[1])

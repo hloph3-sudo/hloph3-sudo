@@ -53,7 +53,7 @@ class GrFmtJpegReader : public GrFmtReader
 {
 public:
     
-    GrFmtJpegReader( const char* filename );
+    explicit GrFmtJpegReader( const char* filename );
     ~GrFmtJpegReader();
 
     bool  ReadData( uchar* data, int step, int color );
@@ -72,7 +72,7 @@ class GrFmtJpegWriter : public GrFmtWriter
 {
 public:
     
-    GrFmtJpegWriter( const char* filename );
+    explicit GrFmtJpegWriter( const char* filename );
     ~GrFmtJpegWriter();
 
     bool  WriteImage( const uchar* data, int step,

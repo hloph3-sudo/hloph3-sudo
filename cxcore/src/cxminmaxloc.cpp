@@ -87,7 +87,7 @@
                                    srctype, temptype, extrtype )            \
 IPCVAPI_IMPL( CvStatus,                                                     \
 icvMinMaxIndx_##flavor##_C1R,( const srctype* src, int step, CvSize size,   \
-    extrtype* minVal, extrtype* maxVal, CvPoint* minLoc, CvPoint* maxLoc ), \
+    extrtype* minVal, extrtype* maxVal, CvPoint* minLoc, CvPoint* maxLoc ),  /* NOLINT */ \
     (src, step, size, minVal, maxVal, minLoc, maxLoc) )                     \
 {                                                                           \
     CV_MINMAXLOC_ENTRY( _toggle_, srctype, temptype, 1 );                   \
@@ -106,7 +106,7 @@ icvMinMaxIndx_##flavor##_C1R,( const srctype* src, int step, CvSize size,   \
 static CvStatus CV_STDCALL                                                  \
 icvMinMaxIndx_##flavor##_CnCR( const srctype* src, int step,                \
                           CvSize size, int cn, int coi,                     \
-                          extrtype* minVal, extrtype* maxVal,               \
+                          extrtype* minVal, extrtype* maxVal,                /* NOLINT */ \
                           CvPoint* minLoc, CvPoint* maxLoc )                \
 {                                                                           \
     (src) += coi - 1;                                                       \
@@ -215,7 +215,7 @@ ICV_DEF_MINMAXLOC_ALL_FLT( 64f, int64, CV_TOGGLE_DBL, minmax_to_double, double )
 IPCVAPI_IMPL( CvStatus,                                                     \
 icvMinMaxIndx_##flavor##_C1MR,( const srctype* src, int step,               \
     const uchar* mask, int maskStep, CvSize size,                           \
-    extrtype* minVal, extrtype* maxVal, CvPoint* minLoc, CvPoint* maxLoc ), \
+    extrtype* minVal, extrtype* maxVal, CvPoint* minLoc, CvPoint* maxLoc ),  /* NOLINT */ \
     ( src, step, mask, maskStep, size, minVal, maxVal, minLoc, maxLoc) )    \
 {                                                                           \
     CV_MINMAXLOC_MASK_ENTRY( _toggle_, srctype, temptype, 1 );              \
@@ -235,7 +235,7 @@ icvMinMaxIndx_##flavor##_C1MR,( const srctype* src, int step,               \
 static CvStatus CV_STDCALL                                                  \
 icvMinMaxIndx_##flavor##_CnCMR( const srctype* src, int step,               \
     const uchar* mask, int maskStep, CvSize size, int cn, int coi,          \
-    extrtype* minVal, extrtype* maxVal, CvPoint* minLoc, CvPoint* maxLoc )  \
+    extrtype* minVal, extrtype* maxVal, CvPoint* minLoc, CvPoint* maxLoc )   /* NOLINT */ \
 {                                                                           \
     (src) += coi - 1;                                                       \
     CV_MINMAXLOC_MASK_ENTRY( _toggle_, srctype, temptype, cn );             \

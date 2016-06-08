@@ -192,8 +192,8 @@ typedef int (*sklansky_func)( CvPoint** points, int start, int end,
 
 #define cmp_pts( pt1, pt2 )  \
     ((pt1)->x < (pt2)->x || ((pt1)->x <= (pt2)->x && (pt1)->y < (pt2)->y))
-static CV_IMPLEMENT_QSORT( icvSortPointsByPointers_32s, CvPoint*, cmp_pts )
-static CV_IMPLEMENT_QSORT( icvSortPointsByPointers_32f, CvPoint2D32f*, cmp_pts )
+static CV_IMPLEMENT_QSORT( icvSortPointsByPointers_32s, CvPoint*, cmp_pts );
+static CV_IMPLEMENT_QSORT( icvSortPointsByPointers_32f, CvPoint2D32f*, cmp_pts );
 
 static void
 icvCalcAndWritePtIndices( CvPoint** pointer, int* stack, int start, int end,

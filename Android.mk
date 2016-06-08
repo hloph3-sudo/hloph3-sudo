@@ -59,6 +59,9 @@ LOCAL_C_INCLUDES := \
         $(LOCAL_PATH)/cv/include
 LOCAL_CFLAGS := $(LOCAL_C_INCLUDES:%=-I%)
 
+# Too many macro problems, do not try to fix cv/src/*cpp files yet.
+LOCAL_TIDY_CHECKS := -misc-macro-parentheses,google-global-names-in-headers
+
 LOCAL_SRC_FILES := \
         cv/src/cvaccum.cpp \
         cv/src/cvadapthresh.cpp \

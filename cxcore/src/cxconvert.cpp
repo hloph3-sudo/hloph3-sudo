@@ -46,19 +46,19 @@
 \****************************************************************************************/
 
 #define  ICV_DEF_PX2PL2PX_ENTRY_C2( arrtype_ptr, ptr )  \
-    arrtype_ptr plane0 = ptr[0];                        \
-    arrtype_ptr plane1 = ptr[1];
+    arrtype_ptr plane0 = (ptr)[0];                        \
+    arrtype_ptr plane1 = (ptr)[1];
 
 #define  ICV_DEF_PX2PL2PX_ENTRY_C3( arrtype_ptr, ptr )  \
-    arrtype_ptr plane0 = ptr[0];                        \
-    arrtype_ptr plane1 = ptr[1];                        \
-    arrtype_ptr plane2 = ptr[2];
+    arrtype_ptr plane0 = (ptr)[0];                        \
+    arrtype_ptr plane1 = (ptr)[1];                        \
+    arrtype_ptr plane2 = (ptr)[2];
 
 #define  ICV_DEF_PX2PL2PX_ENTRY_C4( arrtype_ptr, ptr )  \
-    arrtype_ptr plane0 = ptr[0];                        \
-    arrtype_ptr plane1 = ptr[1];                        \
-    arrtype_ptr plane2 = ptr[2];                        \
-    arrtype_ptr plane3 = ptr[3];
+    arrtype_ptr plane0 = (ptr)[0];                        \
+    arrtype_ptr plane1 = (ptr)[1];                        \
+    arrtype_ptr plane2 = (ptr)[2];                        \
+    arrtype_ptr plane3 = (ptr)[3];
 
 
 #define  ICV_DEF_PX2PL_C2( arrtype, len )           \
@@ -149,14 +149,15 @@
 }
 
 
+// NOLINT: clang-tidy adds parentheses around 'arrtype'.
 #define  ICV_DEF_COPY_PX2PL_FUNC_2D( arrtype, flavor,   \
                                      cn, entry_macro )  \
 IPCVAPI_IMPL( CvStatus, icvCopy_##flavor##_C##cn##P##cn##R,\
 ( const arrtype* src, int srcstep,                      \
-  arrtype** dst, int dststep, CvSize size ),            \
+  arrtype** dst, int dststep, CvSize size ), /* NOLINT */ \
   (src, srcstep, dst, dststep, size))                   \
 {                                                       \
-    entry_macro(arrtype*, dst);                         \
+    entry_macro(arrtype*, dst);   /* NOLINT */          \
     srcstep /= sizeof(src[0]);                          \
     dststep /= sizeof(dst[0][0]);                       \
                                                         \
@@ -172,7 +173,7 @@ IPCVAPI_IMPL( CvStatus, icvCopy_##flavor##_C##cn##P##cn##R,\
 
 #define  ICV_DEF_COPY_PX2PL_FUNC_2D_COI( arrtype, flavor )\
 IPCVAPI_IMPL( CvStatus, icvCopy_##flavor##_CnC1CR,      \
-( const arrtype* src, int srcstep, arrtype* dst, int dststep,\
+( const arrtype* src, int srcstep, arrtype* dst, int dststep, /* NOLINT */ \
   CvSize size, int cn, int coi ),                       \
   (src, srcstep, dst, dststep, size, cn, coi))          \
 {                                                       \
@@ -306,7 +307,7 @@ ICV_DEF_COPY_PX2PL_FUNC_2D_COI( int64, 64f )
 #define  ICV_DEF_COPY_PL2PX_FUNC_2D( arrtype, flavor, cn, entry_macro ) \
 IPCVAPI_IMPL( CvStatus, icvCopy_##flavor##_P##cn##C##cn##R, \
 ( const arrtype** src, int srcstep,                         \
-  arrtype* dst, int dststep, CvSize size ),                 \
+  arrtype* dst, int dststep, CvSize size ),  /* NOLINT */   \
   (src, srcstep, dst, dststep, size))                       \
 {                                                           \
     entry_macro(const arrtype*, src);                       \
@@ -326,7 +327,7 @@ IPCVAPI_IMPL( CvStatus, icvCopy_##flavor##_P##cn##C##cn##R, \
 #define  ICV_DEF_COPY_PL2PX_FUNC_2D_COI( arrtype, flavor )  \
 IPCVAPI_IMPL( CvStatus, icvCopy_##flavor##_C1CnCR,          \
 ( const arrtype* src, int srcstep,                          \
-  arrtype* dst, int dststep,                                \
+  arrtype* dst, int dststep,       /* NOLINT */             \
   CvSize size, int cn, int coi ),                           \
   (src, srcstep, dst, dststep, size, cn, coi))              \
 {                                                           \
@@ -649,7 +650,7 @@ cvMerge( const void* srcarr0, const void* srcarr1, const void* srcarr2,
 #define  ICV_DEF_MIX_CH_FUNC_2D( arrtype, flavor )              \
 static CvStatus CV_STDCALL                                      \
 icvMixChannels_##flavor( const arrtype** src, int* sdelta0,     \
-                         int* sdelta1, arrtype** dst,           \
+                         int* sdelta1, arrtype** dst, /* NOLINT */ \
                          int* ddelta0, int* ddelta1,            \
                          int n, CvSize size )                   \
 {                                                               \
@@ -665,7 +666,7 @@ icvMixChannels_##flavor( const arrtype** src, int* sdelta0,     \
             for( k = 0; k < n; k++ )                            \
             {                                                   \
                 const arrtype* s = src[k];                      \
-                arrtype* d = dst[k];                            \
+                arrtype* d = dst[k];          /* NOLINT */      \
                 int ds = sdelta1[k], dd = ddelta1[k];           \
                 if( s )                                         \
                 {                                               \
@@ -1136,10 +1137,11 @@ cvConvertScaleAbs( const void* srcarr, void* dstarr,
 }
 
 
+// NOLINT: clang-tidy adds parentheses around 'dsttype'.
 #define  ICV_DEF_CVT_SCALE_FUNC_INT( flavor, dsttype, cast_macro )      \
 static  CvStatus  CV_STDCALL                                            \
 icvCvtScaleTo_##flavor##_C1R( const uchar* src, int srcstep,            \
-                              dsttype* dst, int dststep, CvSize size,   \
+                              dsttype* dst, int dststep, CvSize size,  /* NOLINT */ \
                               double scale, double shift, int param )   \
 {                                                                       \
     int i, srctype = param;                                             \
@@ -1257,7 +1259,7 @@ icvCvtScaleTo_##flavor##_C1R( const uchar* src, int srcstep,            \
 #define  ICV_DEF_CVT_SCALE_FUNC_FLT( flavor, dsttype, cast_macro )      \
 static  CvStatus  CV_STDCALL                                            \
 icvCvtScaleTo_##flavor##_C1R( const uchar* src, int srcstep,            \
-                              dsttype* dst, int dststep, CvSize size,   \
+                              dsttype* dst, int dststep, CvSize size,   /* NOLINT */ \
                               double scale, double shift, int param )   \
 {                                                                       \
     int i, srctype = param;                                             \
@@ -1385,7 +1387,7 @@ CV_DEF_INIT_FUNC_TAB_2D( CvtScaleTo, C1R )
                              srcdepth6, srctype6, cast_macro16 )        \
 static CvStatus CV_STDCALL                                              \
 icvCvtTo_##flavor##_C1R( const uchar* src, int srcstep,                 \
-                         dsttype* dst, int dststep,                     \
+                         dsttype* dst, int dststep,      /* NOLINT */   \
                          CvSize size, int param )                       \
 {                                                                       \
     int srctype = param;                                                \

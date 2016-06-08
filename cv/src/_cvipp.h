@@ -102,52 +102,52 @@ IPCVAPI_EX( CvStatus, icvGetSpatialMoment_64f,
 #define IPCV_ACCUM( flavor, arrtype, acctype )                                      \
 IPCVAPI_EX( CvStatus, icvAdd_##flavor##_C1IR,                                       \
     "ippiAdd_" #flavor "_C1IR", CV_PLUGINS1(CV_PLUGIN_IPPCV),                       \
-    ( const arrtype* src, int srcstep, acctype* dst, int dststep, CvSize size ))    \
+    ( const arrtype* src, int srcstep, acctype* dst, int dststep, CvSize size ))     /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvAddSquare_##flavor##_C1IR,                                 \
     "ippiAddSquare_" #flavor "_C1IR", CV_PLUGINS1(CV_PLUGIN_IPPCV),                 \
-    ( const arrtype* src, int srcstep, acctype* dst, int dststep, CvSize size ))    \
+    ( const arrtype* src, int srcstep, acctype* dst, int dststep, CvSize size ))     /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvAddProduct_##flavor##_C1IR,                                \
     "ippiAddProduct_" #flavor "_C1IR", CV_PLUGINS1(CV_PLUGIN_IPPCV),                \
     ( const arrtype* src1, int srcstep1, const arrtype* src2, int srcstep2,         \
-      acctype* dst, int dststep, CvSize size ))                                     \
+      acctype* dst, int dststep, CvSize size ))                                      /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvAddWeighted_##flavor##_C1IR,                               \
     "ippiAddWeighted_" #flavor "_C1IR", CV_PLUGINS1(CV_PLUGIN_IPPCV),               \
-    ( const arrtype* src, int srcstep, acctype* dst, int dststep,                   \
+    ( const arrtype* src, int srcstep, acctype* dst, int dststep,                    /* NOLINT */ \
       CvSize size, acctype alpha ))                                                 \
                                                                                     \
 IPCVAPI_EX( CvStatus, icvAdd_##flavor##_C1IMR,                                      \
     "ippiAdd_" #flavor "_C1IMR", CV_PLUGINS1(CV_PLUGIN_IPPCV),                      \
     ( const arrtype* src, int srcstep, const uchar* mask, int maskstep,             \
-      acctype* dst, int dststep, CvSize size ))                                     \
+      acctype* dst, int dststep, CvSize size ))                                      /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvAddSquare_##flavor##_C1IMR,                                \
     "ippiAddSquare_" #flavor "_C1IMR", CV_PLUGINS1(CV_PLUGIN_IPPCV),                \
     ( const arrtype* src, int srcstep, const uchar* mask, int maskstep,             \
-      acctype* dst, int dststep, CvSize size ))                                     \
+      acctype* dst, int dststep, CvSize size ))                                      /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvAddProduct_##flavor##_C1IMR,                               \
     "ippiAddProduct_" #flavor "_C1IMR", CV_PLUGINS1(CV_PLUGIN_IPPCV),               \
     ( const arrtype* src1, int srcstep1, const arrtype* src2, int srcstep2,         \
-      const uchar* mask, int maskstep, acctype* dst, int dststep, CvSize size ))    \
+      const uchar* mask, int maskstep, acctype* dst, int dststep, CvSize size ))     /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvAddWeighted_##flavor##_C1IMR,                              \
     "ippiAddWeighted_" #flavor "_C1IMR", CV_PLUGINS1(CV_PLUGIN_IPPCV),              \
     ( const arrtype* src, int srcstep, const uchar* mask, int maskstep,             \
-      acctype* dst, int dststep, CvSize size, acctype alpha ))                      \
+      acctype* dst, int dststep, CvSize size, acctype alpha ))                       /* NOLINT */ \
                                                                                     \
 IPCVAPI_EX( CvStatus, icvAdd_##flavor##_C3IMR,                                      \
     "ippiAdd_" #flavor "_C3IMR", CV_PLUGINS1(CV_PLUGIN_IPPCV),                      \
     ( const arrtype* src, int srcstep, const uchar* mask, int maskstep,             \
-      acctype* dst, int dststep, CvSize size ))                                     \
+      acctype* dst, int dststep, CvSize size ))                                      /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvAddSquare_##flavor##_C3IMR,                                \
     "ippiAddSquare_" #flavor "_C3IMR", CV_PLUGINS1(CV_PLUGIN_IPPCV),                \
     ( const arrtype* src, int srcstep, const uchar* mask, int maskstep,             \
-      acctype* dst, int dststep, CvSize size ))                                     \
+      acctype* dst, int dststep, CvSize size ))                                      /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvAddProduct_##flavor##_C3IMR,                               \
     "ippiAddProduct_" #flavor "_C3IMR", CV_PLUGINS1(CV_PLUGIN_IPPCV),               \
     ( const arrtype* src1, int srcstep1, const arrtype* src2, int srcstep2,         \
-      const uchar* mask, int maskstep, acctype* dst, int dststep, CvSize size ))    \
+      const uchar* mask, int maskstep, acctype* dst, int dststep, CvSize size ))     /* NOLINT */ \
 IPCVAPI_EX( CvStatus, icvAddWeighted_##flavor##_C3IMR,                              \
     "ippiAddWeighted_" #flavor "_C3IMR", CV_PLUGINS1(CV_PLUGIN_IPPCV),              \
     ( const arrtype* src, int srcstep, const uchar* mask, int maskstep,             \
-      acctype* dst, int dststep, CvSize size, acctype alpha ))
+      acctype* dst, int dststep, CvSize size, acctype alpha ) /* NOLINT */ )
 
 IPCV_ACCUM( 8u32f, uchar, float )
 IPCV_ACCUM( 32f, float, float )
@@ -683,7 +683,7 @@ ICV_UNDISTORT_RADIAL( 8u, 3, uchar )
 #define ICV_COPY_SUBPIX( flavor, cn, srctype, dsttype )                     \
 IPCVAPI_EX( CvStatus, icvCopySubpix_##flavor##_C##cn##R,                    \
     "ippiCopySubpix_" #flavor "_C" #cn "R", CV_PLUGINS1(CV_PLUGIN_IPPCV),   \
-    ( const srctype* pSrc, int srcStep, dsttype* pDst, int dstStep,         \
+    ( const srctype* pSrc, int srcStep, dsttype* pDst, int dstStep,          /* NOLINT */ \
     CvSize size, float dx, float dy ))
 
 ICV_COPY_SUBPIX( 8u, 1, uchar, uchar )

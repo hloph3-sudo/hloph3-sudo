@@ -67,7 +67,7 @@
 #define ML_IMPL CV_IMPL
 
 #define CV_MAT_ELEM_FLAG( mat, type, comp, vect, tflag )    \
-    (( tflag == CV_ROW_SAMPLE )                             \
+    (( (tflag) == CV_ROW_SAMPLE )                             \
     ? (CV_MAT_ELEM( mat, type, comp, vect ))                \
     : (CV_MAT_ELEM( mat, type, vect, comp )))
 
@@ -106,7 +106,7 @@
     }
 
 #define ICV_IS_MAT_OF_TYPE( mat, mat_type) \
-    (CV_IS_MAT( mat ) && CV_MAT_TYPE( mat->type ) == (mat_type) &&   \
+    (CV_IS_MAT( mat ) && CV_MAT_TYPE( (mat)->type ) == (mat_type) &&   \
     (mat)->cols > 0 && (mat)->rows > 0)
 
 /*
@@ -238,7 +238,7 @@
     cvGetRow( matrice, &a, 0 );                                     \
     for( i = 0; i < nsamples; i++, a.data.ptr += offset )           \
     {                                                               \
-        b.data.fl = (float*)array[i];                               \
+        b.data.fl = (float*)(array)[i];                             \
         CV_CALL( cvConvert( &b, &a ) );                             \
     }                                                               \
 }

@@ -485,12 +485,13 @@ for( ; x < size.width; x++ )                                    \
 }
 
 
+// NOLINT: clang-tidy adds parentheses around 'worktype'.
 #define ICV_DEF_CMP_CONST_FUNC( __op__, name, flavor, arrtype,  \
                                 worktype, _toggle_macro_)       \
 static CvStatus CV_STDCALL                                      \
 icv##name##C_##flavor##_C1R( const arrtype* src1, int step1,    \
                              uchar* dst, int step,              \
-                             CvSize size, worktype* pScalar )   \
+                             CvSize size, worktype* pScalar )   /* NOLINT */ \
 {                                                               \
     worktype scalar = *pScalar;                                 \
     step1 /= sizeof(src1[0]); step /= sizeof(dst[0]);           \
@@ -850,7 +851,7 @@ cvCmpS( const void* srcarr, double value, void* dstarr, int cmp_op )
 static CvStatus CV_STDCALL                                  \
 icv##name##_##flavor##_C1R( const arrtype* src1, int step1, \
     const arrtype* src2, int step2,                         \
-    arrtype* dst, int step, CvSize size )                   \
+    arrtype* dst, int step, CvSize size )    /* NOLINT */   \
 {                                                           \
     step1 /= sizeof(src1[0]); step2 /= sizeof(src2[0]);     \
     step /= sizeof(dst[0]);                                 \
@@ -896,8 +897,8 @@ icv##name##_##flavor##_C1R( const arrtype* src1, int step1, \
     flavor, arrtype, worktype, _toggle_macro_)              \
 static CvStatus CV_STDCALL                                  \
 icv##name##C_##flavor##_C1R( const arrtype* src1, int step1,\
-                             arrtype* dst, int step,        \
-                             CvSize size, worktype* pScalar)\
+                             arrtype* dst, int step,         /* NOLINT */ \
+                             CvSize size, worktype* pScalar) /* NOLINT */ \
 {                                                           \
     worktype scalar = _toggle_macro_(*pScalar);             \
     step1 /= sizeof(src1[0]); step /= sizeof(dst[0]);       \
@@ -1250,7 +1251,7 @@ cvMaxS( const void* srcarr, double value, void* dstarr )
 IPCVAPI_IMPL( CvStatus,                                 \
 name,( const arrtype* src1, int step1,                  \
        const arrtype* src2, int step2,                  \
-       arrtype* dst, int step, CvSize size ),           \
+       arrtype* dst, int step, CvSize size ),  /* NOLINT */ \
        (src1, step1, src2, step2, dst, step, size))     \
 {                                                       \
     step1 /= sizeof(src1[0]); step2 /= sizeof(src2[0]); \
@@ -1297,7 +1298,7 @@ name,( const arrtype* src1, int step1,                  \
 #define  ICV_DEF_UN_ABS_DIFF_2D( name, arrtype, temptype, abs_macro, cast_macro)\
 static CvStatus CV_STDCALL                              \
 name( const arrtype* src0, int step1,                   \
-      arrtype* dst0, int step,                          \
+      arrtype* dst0, int step,          /* NOLINT */    \
       CvSize size, const temptype* scalar )             \
 {                                                       \
     step1 /= sizeof(src0[0]); step /= sizeof(dst0[0]);  \
@@ -1306,7 +1307,7 @@ name( const arrtype* src0, int step1,                   \
     {                                                   \
         int i, len = size.width;                        \
         const arrtype* src = src0;                      \
-        arrtype* dst = dst0;                            \
+        arrtype* dst = dst0;         /* NOLINT */       \
                                                         \
         for( ; (len -= 12) >= 0; dst += 12, src += 12 ) \
         {                                               \

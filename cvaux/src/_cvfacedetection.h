@@ -102,7 +102,7 @@ inline void FaceFeature::SetWeight(double  dWeight)
 class FaceTemplate
 {
 public:
-    FaceTemplate(long lFeatureCount) {m_lFeaturesCount = lFeatureCount;  m_lpFeaturesList = new FaceFeature[lFeatureCount];};
+    explicit FaceTemplate(long lFeatureCount) {m_lFeaturesCount = lFeatureCount;  m_lpFeaturesList = new FaceFeature[lFeatureCount];};
     virtual ~FaceTemplate();
     
     inline long GetCount();
@@ -216,7 +216,7 @@ typedef struct CvContourRect
 class Face
 {
 public:
-    Face(FaceTemplate * lpFaceTemplate);
+    explicit Face(FaceTemplate * lpFaceTemplate);
     virtual ~Face();
     
     inline bool isFeature(void * lpElem);
@@ -281,7 +281,7 @@ struct FaceData
 class RFace:public Face
 {
 public:
-    RFace(FaceTemplate * lpFaceTemplate);
+    explicit RFace(FaceTemplate * lpFaceTemplate);
     virtual ~RFace();
     virtual bool CheckElem(void * lpCandidat,void * lpIdeal);
     virtual void  CreateFace(void * lpData);

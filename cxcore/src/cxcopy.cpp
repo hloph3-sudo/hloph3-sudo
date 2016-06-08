@@ -150,7 +150,7 @@ icvSet_8u_C1R( uchar* dst, int dst_step, CvSize size,
 
 #define ICV_DEF_COPY_MASK_2D( name, type, cn )              \
 IPCVAPI_IMPL( CvStatus,                                     \
-name,( const type* src, int srcstep, type* dst, int dststep,\
+name,( const type* src, int srcstep, type* dst, int dststep, /* NOLINT */ \
        CvSize size, const uchar* mask, int maskstep ),      \
        (src, srcstep, dst, dststep, size, mask, maskstep))  \
 {                                                           \
@@ -201,9 +201,10 @@ name,( const type* src, int srcstep, type* dst, int dststep,\
             dst[i*4+3] = s3;                \
         }
 
+// NOLINT: clang-tidy adds parenthese around 'type'.
 #define ICV_DEF_SET_MASK_2D( name, type, cn )       \
 IPCVAPI_IMPL( CvStatus,                             \
-name,( type* dst, int dststep,                      \
+name,( type* dst, int dststep,  /* NOLINT */        \
        const uchar* mask, int maskstep,             \
        CvSize size, const type* scalar ),           \
        (dst, dststep, mask, maskstep, size, scalar))\
@@ -805,7 +806,7 @@ cvSetZero( CvArr* arr )
 #define ICV_DEF_FLIP_HZ_FUNC( flavor, arrtype, cn )                 \
 static CvStatus CV_STDCALL                                          \
 icvFlipHorz_##flavor( const arrtype* src, int srcstep,              \
-                      arrtype* dst, int dststep, CvSize size )      \
+                      arrtype* dst, int dststep, CvSize size )  /* NOLINT */ \
 {                                                                   \
     int i, len = size.width;                                        \
     srcstep /= sizeof(src[0]); dststep /= sizeof(dst[0]);           \

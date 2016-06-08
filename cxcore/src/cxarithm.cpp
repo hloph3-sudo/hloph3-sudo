@@ -77,10 +77,11 @@
     }                                                               \
 }
 
+// NOLINT: clang-tidy adds parentheses around 'type'.
 #define ICV_DEF_BIN_ARI_OP_2D( __op__, name, type, worktype, cast_macro )   \
 IPCVAPI_IMPL( CvStatus, name,                                               \
     ( const type* src1, int step1, const type* src2, int step2,             \
-      type* dst, int step, CvSize size ),                                   \
+      type* dst, int step, CvSize size ),          /* NOLINT */             \
       (src1, step1, src2, step2, dst, step, size) )                         \
 {                                                                           \
     step1/=sizeof(src1[0]); step2/=sizeof(src2[0]); step/=sizeof(dst[0]);   \
@@ -109,7 +110,7 @@ IPCVAPI_IMPL( CvStatus, name,                                               \
 #define ICV_DEF_BIN_ARI_OP_2D_SFS(__op__, name, type, worktype, cast_macro) \
 IPCVAPI_IMPL( CvStatus, name,                                               \
     ( const type* src1, int step1, const type* src2, int step2,             \
-      type* dst, int step, CvSize size, int /*scalefactor*/ ),              \
+      type* dst, int step, CvSize size, int /*scalefactor*/ ),  /* NOLINT */\
       (src1, step1, src2, step2, dst, step, size, 0) )                      \
 {                                                                           \
     step1/=sizeof(src1[0]); step2/=sizeof(src2[0]); step/=sizeof(dst[0]);   \
@@ -189,7 +190,7 @@ IPCVAPI_IMPL( CvStatus, name,                                               \
 
 #define ICV_DEF_UN_ARI_OP_2D( __op__, name, type, worktype, cast_macro )    \
 static CvStatus CV_STDCALL name                                             \
-    ( const type* src, int step1, type* dst, int step,                      \
+    ( const type* src, int step1, type* dst, int step,   /* NOLINT */       \
       CvSize size, const worktype* scalar )                                 \
 {                                                                           \
     step1 /= sizeof(src[0]); step /= sizeof(dst[0]);                        \
@@ -207,7 +208,7 @@ static CvStatus CV_STDCALL name                                             \
         for( ; size.height--; src += step1, dst += step )                   \
         {                                                                   \
             const type *tsrc = src;                                         \
-            type *tdst = dst;                                               \
+            type *tdst = dst;                           /* NOLINT */        \
             int width = size.width;                                         \
                                                                             \
             ICV_DEF_UN_ARI_OP_CASE( __op__, worktype, cast_macro,           \
@@ -1215,12 +1216,13 @@ cvAddS( const void* srcarr, CvScalar scalar, void* dstarr, const void* maskarr )
 
 /***************************************** M U L ****************************************/
 
+// NOLINT: clang-tidy adds parentheses around 'arrtype'.
 #define ICV_DEF_MUL_OP_CASE( flavor, arrtype, worktype, _cast_macro1_,                  \
                              _cast_macro2_, _cvt_macro_ )                               \
 static CvStatus CV_STDCALL                                                              \
     icvMul_##flavor##_C1R( const arrtype* src1, int step1,                              \
                            const arrtype* src2, int step2,                              \
-                           arrtype* dst, int step,                                      \
+                           arrtype* dst, int step,           /* NOLINT */               \
                            CvSize size, double scale )                                  \
 {                                                                                       \
     step1 /= sizeof(src1[0]); step2 /= sizeof(src2[0]); step /= sizeof(dst[0]);         \
@@ -1473,7 +1475,7 @@ cvMul( const void* srcarr1, const void* srcarr2, void* dstarr, double scale )
 static CvStatus CV_STDCALL                                                              \
 icvDiv_##flavor##_C1R( const arrtype* src1, int step1,                                  \
                        const arrtype* src2, int step2,                                  \
-                       arrtype* dst, int step,                                          \
+                       arrtype* dst, int step,                 /* NOLINT */             \
                        CvSize size, double scale )                                      \
 {                                                                                       \
     step1 /= sizeof(src1[0]); step2 /= sizeof(src2[0]); step /= sizeof(dst[0]);         \
@@ -1483,8 +1485,8 @@ icvDiv_##flavor##_C1R( const arrtype* src1, int step1,                          
         _start_row_macro_(checktype, src2);                                             \
         for( i = 0; i <= size.width - 4; i += 4 )                                       \
         {                                                                               \
-            if( _check_macro_(isrc[i]) && _check_macro_(isrc[i+1]) &&                   \
-                _check_macro_(isrc[i+2]) && _check_macro_(isrc[i+3]))                   \
+            if( _check_macro_((isrc)[i]) && _check_macro_((isrc)[i+1]) &&               \
+                _check_macro_((isrc)[i+2]) && _check_macro_((isrc)[i+3]))               \
             {                                                                           \
                 double a = (double)_cvt_macro_(src2[i]) * _cvt_macro_(src2[i+1]);       \
                 double b = (double)_cvt_macro_(src2[i+2]) * _cvt_macro_(src2[i+3]);     \
@@ -1505,13 +1507,13 @@ icvDiv_##flavor##_C1R( const arrtype* src1, int step1,                          
             }                                                                           \
             else                                                                        \
             {                                                                           \
-                worktype z0 = _check_macro_(isrc[i]) ?                                  \
+                worktype z0 = _check_macro_((isrc)[i]) ?                                \
                    _cast_macro1_(_cvt_macro_(src1[i])*scale/_cvt_macro_(src2[i])) : 0;  \
-                worktype z1 = _check_macro_(isrc[i+1]) ?                                \
+                worktype z1 = _check_macro_((isrc)[i+1]) ?                              \
                    _cast_macro1_(_cvt_macro_(src1[i+1])*scale/_cvt_macro_(src2[i+1])):0;\
-                worktype z2 = _check_macro_(isrc[i+2]) ?                                \
+                worktype z2 = _check_macro_((isrc)[i+2]) ?                              \
                    _cast_macro1_(_cvt_macro_(src1[i+2])*scale/_cvt_macro_(src2[i+2])):0;\
-                worktype z3 = _check_macro_(isrc[i+3]) ?                                \
+                worktype z3 = _check_macro_((isrc)[i+3]) ?                              \
                    _cast_macro1_(_cvt_macro_(src1[i+3])*scale/_cvt_macro_(src2[i+3])):0;\
                                                                                         \
                 dst[i] = _cast_macro2_(z0);                                             \
@@ -1523,7 +1525,7 @@ icvDiv_##flavor##_C1R( const arrtype* src1, int step1,                          
                                                                                         \
         for( ; i < size.width; i++ )                                                    \
         {                                                                               \
-            worktype z0 = _check_macro_(isrc[i]) ?                                      \
+            worktype z0 = _check_macro_((isrc)[i]) ?                                    \
                 _cast_macro1_(_cvt_macro_(src1[i])*scale/_cvt_macro_(src2[i])) : 0;     \
             dst[i] = _cast_macro2_(z0);                                                 \
         }                                                                               \
@@ -1539,7 +1541,7 @@ icvDiv_##flavor##_C1R( const arrtype* src1, int step1,                          
                                                                                 \
 static CvStatus CV_STDCALL                                                      \
 icvRecip_##flavor##_C1R( const arrtype* src, int step1,                         \
-                         arrtype* dst, int step,                                \
+                         arrtype* dst, int step,             /* NOLINT */       \
                          CvSize size, double scale )                            \
 {                                                                               \
     step1 /= sizeof(src[0]); step /= sizeof(dst[0]);                            \
@@ -1549,8 +1551,8 @@ icvRecip_##flavor##_C1R( const arrtype* src, int step1,                         
         _start_row_macro_(checktype, src);                                      \
         for( i = 0; i <= size.width - 4; i += 4 )                               \
         {                                                                       \
-            if( _check_macro_(isrc[i]) && _check_macro_(isrc[i+1]) &&           \
-                _check_macro_(isrc[i+2]) && _check_macro_(isrc[i+3]))           \
+            if( _check_macro_((isrc)[i]) && _check_macro_((isrc)[i+1]) &&       \
+                _check_macro_((isrc)[i+2]) && _check_macro_((isrc)[i+3]))       \
             {                                                                   \
                 double a = (double)_cvt_macro_(src[i]) * _cvt_macro_(src[i+1]); \
                 double b = (double)_cvt_macro_(src[i+2]) * _cvt_macro_(src[i+3]);\
@@ -1571,13 +1573,13 @@ icvRecip_##flavor##_C1R( const arrtype* src, int step1,                         
             }                                                                   \
             else                                                                \
             {                                                                   \
-                worktype z0 = _check_macro_(isrc[i]) ?                          \
+                worktype z0 = _check_macro_((isrc)[i]) ?                        \
                    _cast_macro1_(scale/_cvt_macro_(src[i])) : 0;                \
-                worktype z1 = _check_macro_(isrc[i+1]) ?                        \
+                worktype z1 = _check_macro_((isrc)[i+1]) ?                      \
                    _cast_macro1_(scale/_cvt_macro_(src[i+1])):0;                \
-                worktype z2 = _check_macro_(isrc[i+2]) ?                        \
+                worktype z2 = _check_macro_((isrc)[i+2]) ?                      \
                    _cast_macro1_(scale/_cvt_macro_(src[i+2])):0;                \
-                worktype z3 = _check_macro_(isrc[i+3]) ?                        \
+                worktype z3 = _check_macro_((isrc)[i+3]) ?                      \
                    _cast_macro1_(scale/_cvt_macro_(src[i+3])):0;                \
                                                                                 \
                 dst[i] = _cast_macro2_(z0);                                     \
@@ -1589,7 +1591,7 @@ icvRecip_##flavor##_C1R( const arrtype* src, int step1,                         
                                                                                 \
         for( ; i < size.width; i++ )                                            \
         {                                                                       \
-            worktype z0 = _check_macro_(isrc[i]) ?                              \
+            worktype z0 = _check_macro_((isrc)[i]) ?                            \
                 _cast_macro1_(scale/_cvt_macro_(src[i])) : 0;                   \
             dst[i] = _cast_macro2_(z0);                                         \
         }                                                                       \
@@ -1603,7 +1605,7 @@ icvRecip_##flavor##_C1R( const arrtype* src, int step1,                         
     int i
 
 #define div_start_row_flt(checktype, divisor) \
-    const checktype* isrc = (const checktype*)divisor; int i
+    const checktype* isrc = (const checktype*)(divisor); int i
 
 #define div_check_zero_flt(x)  (((x) & 0x7fffffff) != 0)
 #define div_check_zero_dbl(x)  (((x) & CV_BIG_INT(0x7fffffffffffffff)) != 0)
@@ -1823,7 +1825,7 @@ cvDiv( const void* srcarr1, const void* srcarr2, void* dstarr, double scale )
 static CvStatus CV_STDCALL                                                      \
 icvAddWeighted_##flavor##_C1R( const arrtype* src1, int step1, double alpha,    \
                                const arrtype* src2, int step2, double beta,     \
-                               double gamma, arrtype* dst, int step, CvSize size )\
+                               double gamma, arrtype* dst, int step, CvSize size ) /* NOLINT */ \
 {                                                                               \
     step1 /= sizeof(src1[0]); step2 /= sizeof(src2[0]); step /= sizeof(dst[0]); \
                                                                                 \

@@ -113,7 +113,7 @@ class GrFmtTiffReader : public GrFmtReader
 {
 public:
     
-    GrFmtTiffReader( const char* filename );
+    explicit GrFmtTiffReader( const char* filename );
     ~GrFmtTiffReader();
 
     bool  CheckFormat( const char* signature );
@@ -148,7 +148,7 @@ class GrFmtTiffWriter : public GrFmtWriter
 {
 public:
     
-    GrFmtTiffWriter( const char* filename );
+    explicit GrFmtTiffWriter( const char* filename );
     ~GrFmtTiffWriter();
 
     bool  WriteImage( const uchar* data, int step,

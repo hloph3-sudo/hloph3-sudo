@@ -181,14 +181,14 @@ cvTrace( const CvArr* array )
 #define ICV_DEF_TRANSP_INP_CASE_C1( \
     arrtype, len )                  \
 {                                   \
-    arrtype* arr1 = arr;            \
+    arrtype* arr1 = arr;             /* NOLINT */ \
     step /= sizeof(arr[0]);         \
                                     \
-    while( --len )                  \
+    while( --(len) )                  \
     {                               \
         arr += step, arr1++;        \
-        arrtype* arr2 = arr;        \
-        arrtype* arr3 = arr1;       \
+        arrtype* arr2 = arr;         /* NOLINT */ \
+        arrtype* arr3 = arr1;        /* NOLINT */ \
                                     \
         do                          \
         {                           \
@@ -208,15 +208,15 @@ cvTrace( const CvArr* array )
 #define ICV_DEF_TRANSP_INP_CASE_C3( \
     arrtype, len )                  \
 {                                   \
-    arrtype* arr1 = arr;            \
+    arrtype* arr1 = arr;             /* NOLINT */ \
     int y;                          \
     step /= sizeof(arr[0]);         \
                                     \
-    for( y = 1; y < len; y++ )      \
+    for( y = 1; y < (len); y++ )      \
     {                               \
         arr += step, arr1 += 3;     \
-        arrtype* arr2 = arr;        \
-        arrtype* arr3 = arr1;       \
+        arrtype* arr2 = arr;         /* NOLINT */ \
+        arrtype* arr3 = arr1;        /* NOLINT */ \
                                     \
         for( ; arr2!=arr3; arr2+=3, \
                         arr3+=step )\
@@ -241,15 +241,15 @@ cvTrace( const CvArr* array )
 #define ICV_DEF_TRANSP_INP_CASE_C4( \
     arrtype, len )                  \
 {                                   \
-    arrtype* arr1 = arr;            \
+    arrtype* arr1 = arr;             /* NOLINT */ \
     int y;                          \
     step /= sizeof(arr[0]);         \
                                     \
-    for( y = 1; y < len; y++ )      \
+    for( y = 1; y < (len); y++ )      \
     {                               \
         arr += step, arr1 += 4;     \
-        arrtype* arr2 = arr;        \
-        arrtype* arr3 = arr1;       \
+        arrtype* arr2 = arr;         /* NOLINT */ \
+        arrtype* arr3 = arr1;        /* NOLINT */ \
                                     \
         for( ; arr2!=arr3; arr2+=4, \
                         arr3+=step )\
@@ -287,7 +287,7 @@ cvTrace( const CvArr* array )
                 src += 2*srcstep, dst += 2 )    \
     {                                           \
         const arrtype* src1 = src + srcstep;    \
-        arrtype* dst1 = dst;                    \
+        arrtype* dst1 = dst;  /* NOLINT */      \
                                                 \
         for( x = 0; x <= size.width - 2;        \
                 x += 2, dst1 += dststep )       \
@@ -315,7 +315,7 @@ cvTrace( const CvArr* array )
                                                 \
     if( y < size.height )                       \
     {                                           \
-        arrtype* dst1 = dst;                    \
+        arrtype* dst1 = dst;  /* NOLINT */      \
         for( x = 0; x <= size.width - 2;        \
                 x += 2, dst1 += 2*dststep )     \
         {                                       \
@@ -343,7 +343,7 @@ cvTrace( const CvArr* array )
     for( ; size.height--; src+=srcstep, dst+=3 )\
     {                                           \
         int x;                                  \
-        arrtype* dst1 = dst;                    \
+        arrtype* dst1 = dst;    /* NOLINT */    \
                                                 \
         for( x = 0; x < size.width; x += 3,     \
                             dst1 += dststep )   \
@@ -369,7 +369,7 @@ cvTrace( const CvArr* array )
     for( ; size.height--; src+=srcstep, dst+=4 )\
     {                                           \
         int x;                                  \
-        arrtype* dst1 = dst;                    \
+        arrtype* dst1 = dst;      /* NOLINT */  \
                                                 \
         for( x = 0; x < size.width; x += 4,     \
                             dst1 += dststep )   \
@@ -392,7 +392,7 @@ cvTrace( const CvArr* array )
 
 #define ICV_DEF_TRANSP_INP_FUNC( flavor, arrtype, cn )      \
 static CvStatus CV_STDCALL                                  \
-icvTranspose_##flavor( arrtype* arr, int step, CvSize size )\
+icvTranspose_##flavor( arrtype* arr, int step, CvSize size ) /* NOLINT */ \
 {                                                           \
     assert( size.width == size.height );                    \
                                                             \
@@ -404,7 +404,7 @@ icvTranspose_##flavor( arrtype* arr, int step, CvSize size )\
 #define ICV_DEF_TRANSP_FUNC( flavor, arrtype, cn )          \
 static CvStatus CV_STDCALL                                  \
 icvTranspose_##flavor( const arrtype* src, int srcstep,     \
-                    arrtype* dst, int dststep, CvSize size )\
+                    arrtype* dst, int dststep, CvSize size ) /* NOLINT */ \
 {                                                           \
     ICV_DEF_TRANSP_CASE_C##cn( arrtype )                    \
     return CV_OK;                                           \
@@ -603,7 +603,7 @@ typedef  CvStatus (CV_STDCALL * CvLUBackFunc)( double* A, int stepA, CvSize size
 #define ICV_DEF_LU_DECOMP_FUNC( flavor, arrtype )                               \
 static CvStatus CV_STDCALL                                                      \
 icvLUDecomp_##flavor( double* A, int stepA, CvSize sizeA,                       \
-                      arrtype* B, int stepB, CvSize sizeB, double* _det )       \
+                      arrtype* B, int stepB, CvSize sizeB, double* _det )        /* NOLINT */ \
 {                                                                               \
     int n = sizeA.width;                                                        \
     int m = 0, i;                                                               \
@@ -623,7 +623,7 @@ icvLUDecomp_##flavor( double* A, int stepA, CvSize sizeA,                       
     {                                                                           \
         int j, k = i;                                                           \
         double* tA = A;                                                         \
-        arrtype* tB = 0;                                                        \
+        arrtype* tB = 0;                   /* NOLINT */                         \
         double kval = fabs(A[i]), tval;                                         \
                                                                                 \
         /* find the pivot element */                                            \
@@ -705,7 +705,7 @@ ICV_DEF_LU_DECOMP_FUNC( 64f, double )
 #define ICV_DEF_LU_BACK_FUNC( flavor, arrtype )                                 \
 static CvStatus CV_STDCALL                                                      \
 icvLUBack_##flavor( double* A, int stepA, CvSize sizeA,                         \
-                    arrtype* B, int stepB, CvSize sizeB )                       \
+                    arrtype* B, int stepB, CvSize sizeB )    /* NOLINT */       \
 {                                                                               \
     int n = sizeA.width;                                                        \
     int m = sizeB.width, i;                                                     \
@@ -723,7 +723,7 @@ icvLUBack_##flavor( double* A, int stepA, CvSize sizeA,                         
         int j, k;                                                               \
         for( j = 0; j < m; j++ )                                                \
         {                                                                       \
-            arrtype* tB = B + j;                                                \
+            arrtype* tB = B + j;                  /* NOLINT */                  \
             double x = 0;                                                       \
                                                                                 \
             for( k = n - 1; k > i; k--, tB -= stepB )                           \
@@ -787,8 +787,8 @@ cvDet( const CvArr* arr )
     if( mat->width != mat->height )
         CV_ERROR( CV_StsBadSize, "The matrix must be square" );
 
-    #define Mf( y, x ) ((float*)(m + y*step))[x]
-    #define Md( y, x ) ((double*)(m + y*step))[x]
+    #define Mf( y, x ) ((float*)(m + (y)*step))[x]
+    #define Md( y, x ) ((double*)(m + (y)*step))[x]
 
     if( mat->width == 2 )
     {
@@ -901,10 +901,10 @@ cvDet( const CvArr* arr )
 *                          Inverse (or pseudo-inverse) of the matrix                     *
 \****************************************************************************************/
 
-#define Sf( y, x ) ((float*)(srcdata + y*srcstep))[x]
-#define Sd( y, x ) ((double*)(srcdata + y*srcstep))[x]
-#define Df( y, x ) ((float*)(dstdata + y*dststep))[x]
-#define Dd( y, x ) ((double*)(dstdata + y*dststep))[x]
+#define Sf( y, x ) ((float*)(srcdata + (y)*srcstep))[x]
+#define Sd( y, x ) ((double*)(srcdata + (y)*srcstep))[x]
+#define Df( y, x ) ((float*)(dstdata + (y)*dststep))[x]
+#define Dd( y, x ) ((double*)(dstdata + (y)*dststep))[x]
 
 CV_IMPL double
 cvInvert( const CvArr* srcarr, CvArr* dstarr, int method )
@@ -1269,8 +1269,8 @@ cvSolve( const CvArr* A, const CvArr* b, CvArr* x, int method )
     // check case of a single equation and small matrix
     if( src->width <= 3 && src2->width == 1 )
     {
-        #define bf(y) ((float*)(bdata + y*src2step))[0]
-        #define bd(y) ((double*)(bdata + y*src2step))[0]
+        #define bf(y) ((float*)(bdata + (y)*src2step))[0]
+        #define bd(y) ((double*)(bdata + (y)*src2step))[0]
 
         uchar* srcdata = src->data.ptr;
         uchar* bdata = src2->data.ptr;

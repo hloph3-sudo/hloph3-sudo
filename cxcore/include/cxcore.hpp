@@ -53,7 +53,7 @@ public:
         refcount = image ? new int(1) : 0;
     }
 
-    CvImage( IplImage* img ) : image(img)
+    explicit CvImage( IplImage* img ) : image(img)
     {
         refcount = image ? new int(1) : 0;
     }
@@ -63,7 +63,7 @@ public:
         if( refcount ) ++(*refcount);
     }
 
-    CvImage( const char* filename, const char* imgname=0, int color=-1 ) : image(0), refcount(0)
+    explicit CvImage( const char* filename, const char* imgname=0, int color=-1 ) : image(0), refcount(0)
     { load( filename, imgname, color ); }
 
     CvImage( CvFileStorage* fs, const char* mapname, const char* imgname ) : image(0), refcount(0)
@@ -224,7 +224,7 @@ public:
     { matrix = cvCreateMatHeader( rows, cols, type );
       cvSetData( matrix, data, step ); }
 
-    CvMatrix( CvMat* m )
+    explicit CvMatrix( CvMat* m )
     { matrix = m; }
 
     CvMatrix( const CvMatrix& m )
@@ -233,7 +233,7 @@ public:
         addref();
     }
 
-    CvMatrix( const char* filename, const char* matname=0, int color=-1 ) : matrix(0)
+    explicit CvMatrix( const char* filename, const char* matname=0, int color=-1 ) : matrix(0)
     {  load( filename, matname, color ); }
 
     CvMatrix( CvFileStorage* fs, const char* mapname, const char* matname ) : matrix(0)
@@ -352,7 +352,7 @@ protected:
 // classes for automatic module/RTTI data registration/unregistration
 struct CV_EXPORTS CvModule
 {
-    CvModule( CvModuleInfo* _info );
+    explicit CvModule( CvModuleInfo* _info );
     ~CvModule();
     CvModuleInfo* info;
 

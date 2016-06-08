@@ -102,7 +102,7 @@ struct CvComplex32f
     float re, im;
 
     CvComplex32f() {}
-    CvComplex32f( float _re, float _im=0 ) : re(_re), im(_im) {}
+    explicit CvComplex32f( float _re, float _im=0 ) : re(_re), im(_im) {}
     explicit CvComplex32f( const CvComplex64f& v );
     //CvComplex32f( const CvComplex32f& v ) : re(v.re), im(v.im) {}
     //CvComplex32f& operator = (const CvComplex32f& v ) { re = v.re; im = v.im; return *this; }
@@ -114,7 +114,7 @@ struct CvComplex64f
     double re, im;
 
     CvComplex64f() {}
-    CvComplex64f( double _re, double _im=0 ) : re(_re), im(_im) {}
+    explicit CvComplex64f( double _re, double _im=0 ) : re(_re), im(_im) {}
     explicit CvComplex64f( const CvComplex32f& v );
     //CvComplex64f( const CvComplex64f& v ) : re(v.re), im(v.im) {}
     //CvComplex64f& operator = (const CvComplex64f& v ) { re = v.re; im = v.im; return *this; }

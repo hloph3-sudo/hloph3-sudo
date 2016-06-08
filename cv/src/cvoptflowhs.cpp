@@ -40,7 +40,7 @@
 //M*/
 #include "_cv.h"
 
-#define CONV( A, B, C)  ( (float)( A +  (B<<1)  + C ) )
+#define CONV( A, B, C)  ( (float)( (A) +  ((B)<<1)  + (C) ) )
 
 typedef struct
 {

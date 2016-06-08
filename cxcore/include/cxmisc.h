@@ -418,8 +418,9 @@ CV_INLINE CvFastDiv cvFastDiv( int divisor )
 
 \****************************************************************************************/
 
+/* NOLINT: clang-tidy adds parentheses around 'T'. */
 #define CV_IMPLEMENT_QSORT_EX( func_name, T, LT, user_data_type )                   \
-void func_name( T *array, size_t total, user_data_type aux )                        \
+void func_name( T *array, size_t total, user_data_type aux )   /* NOLINT */         \
 {                                                                                   \
     int isort_thresh = 7;                                                           \
     T t;                                                                            \
@@ -427,8 +428,8 @@ void func_name( T *array, size_t total, user_data_type aux )                    
                                                                                     \
     struct                                                                          \
     {                                                                               \
-        T *lb;                                                                      \
-        T *ub;                                                                      \
+        T *lb;    /* NOLINT */                                                      \
+        T *ub;    /* NOLINT */                                                      \
     }                                                                               \
     stack[48];                                                                      \
                                                                                     \
@@ -442,14 +443,14 @@ void func_name( T *array, size_t total, user_data_type aux )                    
                                                                                     \
     while( sp >= 0 )                                                                \
     {                                                                               \
-        T* left = stack[sp].lb;                                                     \
-        T* right = stack[sp--].ub;                                                  \
+        T* left = stack[sp].lb;         /* NOLINT */                                \
+        T* right = stack[sp--].ub;      /* NOLINT */                                \
                                                                                     \
         for(;;)                                                                     \
         {                                                                           \
             int i, n = (int)(right - left) + 1, m;                                  \
-            T* ptr;                                                                 \
-            T* ptr2;                                                                \
+            T* ptr;                    /* NOLINT */                                 \
+            T* ptr2;                   /* NOLINT */                                 \
                                                                                     \
             if( n <= isort_thresh )                                                 \
             {                                                                       \
@@ -463,14 +464,14 @@ void func_name( T *array, size_t total, user_data_type aux )                    
             }                                                                       \
             else                                                                    \
             {                                                                       \
-                T* left0;                                                           \
-                T* left1;                                                           \
-                T* right0;                                                          \
-                T* right1;                                                          \
-                T* pivot;                                                           \
-                T* a;                                                               \
-                T* b;                                                               \
-                T* c;                                                               \
+                T* left0;            /* NOLINT */                                   \
+                T* left1;            /* NOLINT */                                   \
+                T* right0;           /* NOLINT */                                   \
+                T* right1;           /* NOLINT */                                   \
+                T* pivot;            /* NOLINT */                                   \
+                T* a;                /* NOLINT */                                   \
+                T* b;                /* NOLINT */                                   \
+                T* c;                /* NOLINT */                                   \
                 int swap_cnt = 0;                                                   \
                                                                                     \
                 left0 = left;                                                       \
@@ -659,9 +660,10 @@ CvStatus;
 #define CV_NOTHROW throw()
 
 #ifndef IPCVAPI
+/* NOLINT: clang-tidy adds parentheses around 'type' and 'args'. */
 #define IPCVAPI(type,declspec,name,args)                        \
     /* function pointer */                                      \
-    typedef type (declspec* name##_t) args;                     \
+    typedef type (declspec* name##_t) args;  /* NOLINT */       \
     extern name##_t name##_p;                                   \
     type declspec name args;
 #endif
@@ -911,7 +913,7 @@ static void icvInit##FUNCNAME##FLAG##Table( CvBtFuncTable* table )  \
 #define  CV_GET_FUNC_PTR( func, table_entry )  \
     func = (table_entry);                      \
                                                \
-    if( !func )                                \
+    if( !(func) )                              \
         CV_ERROR( CV_StsUnsupportedFormat, "" )
 
 
