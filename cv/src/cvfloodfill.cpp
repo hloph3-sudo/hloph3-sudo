@@ -53,7 +53,7 @@ typedef struct CvFFillSegment
 CvFFillSegment;
 
 #define UP 1
-#define DOWN -1             
+#define DOWN (-1)             
 
 #define ICV_PUSH( Y, L, R, PREV_L, PREV_R, DIR )\
 {                                               \
@@ -70,12 +70,12 @@ CvFFillSegment;
 
 #define ICV_POP( Y, L, R, PREV_L, PREV_R, DIR ) \
 {                                               \
-    Y = head->y;                                \
-    L = head->l;                                \
-    R = head->r;                                \
-    PREV_L = head->prevl;                       \
-    PREV_R = head->prevr;                       \
-    DIR = head->dir;                            \
+    (Y) = head->y;                              \
+    (L) = head->l;                              \
+    (R) = head->r;                              \
+    (PREV_L) = head->prevl;                     \
+    (PREV_R) = head->prevr;                     \
+    (DIR) = head->dir;                          \
     if( ++head >= buffer_end )                  \
         head = buffer;                          \
 }

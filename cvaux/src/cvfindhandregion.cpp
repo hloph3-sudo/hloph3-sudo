@@ -40,8 +40,8 @@
 //M*/
 #include "_cvaux.h"
 
-#define _CV_NORM_L2(a) (float)(icvSqrt32f(a[0]*a[0] + a[1]*a[1] + a[2]*a[2]))
-#define _CV_NORM_L22(a) (float)(a[0]*a[0] + a[1]*a[1] + a[2]*a[2])
+#define _CV_NORM_L2(a) (float)(icvSqrt32f((a)[0]*(a)[0] + (a)[1]*(a)[1] + (a)[2]*(a)[2]))
+#define _CV_NORM_L22(a) (float)((a)[0]*(a)[0] + (a)[1]*(a)[1] + (a)[2]*(a)[2])
 
 /****************************************************************************************\
 
@@ -255,8 +255,8 @@ icvFindHandRegion( CvPoint3D32f * points, int count,
 //////////////////////////////////////////////////////////////////////////////////////////
 
 
-#define _CV_NORM_L31(a) (float)(icvSqrt32f(a[0]*a[0] + a[1]*a[1] + a[2]*a[2]))
-#define _CV_NORM_L32(a) (float)(a[0]*a[0] + a[1]*a[1] + a[2]*a[2])
+#define _CV_NORM_L31(a) (float)(icvSqrt32f((a)[0]*(a)[0] + (a)[1]*(a)[1] + (a)[2]*(a)[2]))
+#define _CV_NORM_L32(a) (float)((a)[0]*(a)[0] + (a)[1]*(a)[1] + (a)[2]*(a)[2])
 
 /****************************************************************************************\
 

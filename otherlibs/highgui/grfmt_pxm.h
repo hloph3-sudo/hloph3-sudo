@@ -50,7 +50,7 @@ class GrFmtPxMReader : public GrFmtReader
 {
 public:
     
-    GrFmtPxMReader( const char* filename );
+    explicit GrFmtPxMReader( const char* filename );
     ~GrFmtPxMReader();
     
     bool  CheckFormat( const char* signature );
@@ -73,7 +73,7 @@ class GrFmtPxMWriter : public GrFmtWriter
 {
 public:
     
-    GrFmtPxMWriter( const char* filename );
+    explicit GrFmtPxMWriter( const char* filename );
     ~GrFmtPxMWriter();
 
     bool  IsFormatSupported( int depth );

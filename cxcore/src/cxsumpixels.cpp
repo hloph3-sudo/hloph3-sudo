@@ -232,10 +232,10 @@
     __op__, arrtype, sumtype_final, sumtype, worktype, block_size )\
 IPCVAPI_IMPL(CvStatus, icv##name##_##flavor##_C##cn##R,(        \
     const arrtype* src, int step, CvSize size,                  \
-    sumtype_final* sum ), (src, step, size, sum) )              \
+    sumtype_final* sum ), (src, step, size, sum) )               /* NOLINT */ \
 {                                                               \
     ICV_SUM_ENTRY_BLOCK_C##cn(sumtype,worktype,(block_size)*(cn)); \
-    size.width *= cn;                                           \
+    size.width *= (cn);                                           \
                                                                 \
     for( ; size.height--; src += step )                         \
     {                                                           \
@@ -262,10 +262,10 @@ IPCVAPI_IMPL(CvStatus, icv##name##_##flavor##_C##cn##R,(        \
     __op__, arrtype, sumtype_final, sumtype, worktype, block_size )\
 IPCVAPI_IMPL(CvStatus, icv##name##_##flavor##_C##cn##R,(        \
     const arrtype* src, int step, CvSize size,                  \
-    sumtype_final* sum ), (src, step, size, sum) )              \
+    sumtype_final* sum ), (src, step, size, sum) )               /* NOLINT */ \
 {                                                               \
     ICV_SUM_ENTRY_C##cn( sumtype );                             \
-    size.width *= cn;                                           \
+    size.width *= (cn);                                         \
                                                                 \
     for( ; size.height--; src += step )                         \
     {                                                           \
@@ -282,11 +282,11 @@ IPCVAPI_IMPL(CvStatus, icv##name##_##flavor##_C##cn##R,(        \
     __op__, arrtype, sumtype_final, sumtype, worktype, block_size )\
 IPCVAPI_IMPL(CvStatus, icv##name##_##flavor##_C##cn##R,(        \
     const arrtype* src, int step, CvSize size,                  \
-    sumtype_final* sum, CvHintAlgorithm /*hint*/ ),             \
+    sumtype_final* sum, CvHintAlgorithm /*hint*/ ),              /* NOLINT */ \
     (src, step, size, sum, cvAlgHintAccurate) )                 \
 {                                                               \
     ICV_SUM_ENTRY_C##cn( sumtype );                             \
-    size.width *= cn;                                           \
+    size.width *= (cn);                                         \
                                                                 \
     for( ; size.height--; src += step )                         \
     {                                                           \
@@ -303,7 +303,7 @@ IPCVAPI_IMPL(CvStatus, icv##name##_##flavor##_C##cn##R,(        \
     __op__, arrtype, sumtype_final, sumtype, worktype, block_size )\
 static CvStatus CV_STDCALL icv##name##_##flavor##_CnCR(         \
     const arrtype* src, int step, CvSize size, int cn,          \
-    int coi, sumtype_final* sum )                               \
+    int coi, sumtype_final* sum )                                /* NOLINT */ \
 {                                                               \
     ICV_SUM_ENTRY_BLOCK_C1(sumtype,worktype,(block_size)*(cn)); \
     size.width *= cn;                                           \
@@ -334,7 +334,7 @@ static CvStatus CV_STDCALL icv##name##_##flavor##_CnCR(         \
     __op__, arrtype, sumtype_final, sumtype, worktype, block_size )\
 static CvStatus CV_STDCALL icv##name##_##flavor##_CnCR(         \
     const arrtype* src, int step, CvSize size, int cn,          \
-    int coi, sumtype_final* sum )                               \
+    int coi, sumtype_final* sum )                                /* NOLINT */ \
 {                                                               \
     ICV_SUM_ENTRY_C1( sumtype );                                \
     size.width *= cn;                                           \
@@ -683,7 +683,7 @@ cvCountNonZero( const CvArr* arr )
                            __op__, load_macro )                 \
 static CvStatus CV_STDCALL                                      \
 icv##name##Rows_##flavor##_C1R( const arrtype* src, int srcstep,\
-                           acctype* dst, CvSize size )          \
+                           acctype* dst, CvSize size )           /* NOLINT */ \
 {                                                               \
     int i, width = size.width;                                  \
     srcstep /= sizeof(src[0]);                                  \
@@ -724,7 +724,7 @@ icv##name##Rows_##flavor##_C1R( const arrtype* src, int srcstep,\
 #define ICV_ACC_COLS_FUNC_C1( name, flavor, arrtype, worktype, acctype, __op__ )\
 static CvStatus CV_STDCALL                                              \
 icv##name##Cols_##flavor##_C1R( const arrtype* src, int srcstep,        \
-                                acctype* dst, int dststep, CvSize size )\
+                                acctype* dst, int dststep, CvSize size ) /* NOLINT */ \
 {                                                                       \
     int i, width = size.width;                                          \
     srcstep /= sizeof(src[0]);                                          \
@@ -764,7 +764,7 @@ icv##name##Cols_##flavor##_C1R( const arrtype* src, int srcstep,        \
 #define ICV_ACC_COLS_FUNC_C3( name, flavor, arrtype, worktype, acctype, __op__ ) \
 static CvStatus CV_STDCALL                                              \
 icv##name##Cols_##flavor##_C3R( const arrtype* src, int srcstep,        \
-                                acctype* dst, int dststep, CvSize size )\
+                                acctype* dst, int dststep, CvSize size ) /* NOLINT */ \
 {                                                                       \
     int i, width = size.width*3;                                        \
     srcstep /= sizeof(src[0]);                                          \
@@ -793,7 +793,7 @@ icv##name##Cols_##flavor##_C3R( const arrtype* src, int srcstep,        \
 #define ICV_ACC_COLS_FUNC_C4( name, flavor, arrtype, worktype, acctype, __op__ ) \
 static CvStatus CV_STDCALL                                              \
 icv##name##Cols_##flavor##_C4R( const arrtype* src, int srcstep,        \
-                                acctype* dst, int dststep, CvSize size )\
+                                acctype* dst, int dststep, CvSize size ) /* NOLINT */ \
 {                                                                       \
     int i, width = size.width*4;                                        \
     srcstep /= sizeof(src[0]);                                          \

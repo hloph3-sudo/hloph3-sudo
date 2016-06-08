@@ -129,7 +129,7 @@
 
 
 /* 8bit, color or not */
-#define CV_LOAD_IMAGE_UNCHANGED  -1
+#define CV_LOAD_IMAGE_UNCHANGED  (-1)
 /* 8bit, gray */
 #define CV_LOAD_IMAGE_GRAYSCALE   0
 /* ?, color */

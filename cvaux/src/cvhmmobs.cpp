@@ -532,9 +532,9 @@ icvCalcDCTMatrix( work_t * cfs, int n )
 
 #define ROTATE( c, s, dc, ds ) \
     {                              \
-        t = c*dc - s*ds;           \
-        s = c*ds + s*dc;           \
-        c = t;                     \
+        t = (c)*(dc) - (s)*(ds);           \
+        (s) = (c)*(ds) + (s)*(dc);           \
+        (c) = t;                     \
     }
 
 #define WRITE2( j, a, b ) \

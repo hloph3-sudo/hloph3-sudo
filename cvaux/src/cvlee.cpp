@@ -43,8 +43,8 @@
 #include "_cvaux.h"
 #include <time.h>
 
-#define NEXT_SEQ(seq,seq_first) ((seq) == (seq_first) ? seq->v_next : seq->h_next)
-#define SIGN(x) ( x<0 ? -1:( x>0 ? 1:0 ) )
+#define NEXT_SEQ(seq,seq_first) ((seq) == (seq_first) ? (seq)->v_next : (seq)->h_next)
+#define SIGN(x) ( (x)<0 ? -1:( (x)>0 ? 1:0 ) )
 
 const float LEE_CONST_ZERO = 1e-6f;
 const float LEE_CONST_DIFF_POINTS = 1e-2f;

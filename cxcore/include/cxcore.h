@@ -1223,9 +1223,9 @@ CVAPI(int)  cvGraphVtxDegreeByPtr( const CvGraph* graph, const CvGraphVtx* vtx )
 #define  CV_GRAPH_ANY_EDGE      30
 #define  CV_GRAPH_NEW_TREE      32
 #define  CV_GRAPH_BACKTRACKING  64
-#define  CV_GRAPH_OVER          -1
+#define  CV_GRAPH_OVER          (-1)
 
-#define  CV_GRAPH_ALL_ITEMS    -1
+#define  CV_GRAPH_ALL_ITEMS    (-1)
 
 /* flags for graph vertices and edges */
 #define  CV_GRAPH_ITEM_VISITED_FLAG  (1 << 30)
@@ -1278,7 +1278,7 @@ CVAPI(CvGraph*) cvCloneGraph( const CvGraph* graph, CvMemStorage* storage );
 \****************************************************************************************/
 
 #define CV_RGB( r, g, b )  cvScalar( (b), (g), (r), 0 )
-#define CV_FILLED -1
+#define CV_FILLED (-1)
 
 #define CV_AA 16
 
