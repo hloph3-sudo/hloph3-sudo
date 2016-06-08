@@ -92,7 +92,7 @@ CV_INLINE  CvDataType icvDepthToDataType( int type )
 
 #define CV_HIST_DEFAULT_TYPE CV_32F
 
-CV_EXTERN_C_FUNCPTR( void (CV_CDECL * CvWriteNodeFunction)(void* seq,void* node) )
+CV_EXTERN_C_FUNCPTR( void (CV_CDECL * CvWriteNodeFunction)(void* seq,void* node) );
 
 #define _CvConvState CvFilterState
 

@@ -70,7 +70,7 @@ CvLinePolar;
 
 #define hough_cmp_gt(l1,l2) (aux[l1] > aux[l2])
 
-static CV_IMPLEMENT_QSORT_EX( icvHoughSortDescent32s, int, hough_cmp_gt, const int* )
+static CV_IMPLEMENT_QSORT_EX( icvHoughSortDescent32s, int, hough_cmp_gt, const int* );
 
 /*
 Here image is an input raster;

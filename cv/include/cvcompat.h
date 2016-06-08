@@ -948,7 +948,7 @@ typedef struct _CvPixelPosition32f
 /*  x, y   - initial position                          */
 #define CV_INIT_PIXEL_POS(pos, origin, _step, roi, _x, _y, orientation)    \
     (                                                                        \
-    (pos).step = (_step)/sizeof((pos).currline[0]) * (orientation ? -1 : 1), \
+    (pos).step = (_step)/sizeof((pos).currline[0]) * ((orientation) ? -1 : 1), \
     (pos).width = (roi).width,                                               \
     (pos).height = (roi).height,                                             \
     (pos).bottomline = (origin) + (pos).step*(pos).height,                   \

@@ -252,7 +252,7 @@ bool CvModelEstimator2::runRANSAC( const CvMat* m1, const CvMat* m2, CvMat* mode
 }
 
 
-static CV_IMPLEMENT_QSORT( icvSortDistances, int, CV_LT )
+static CV_IMPLEMENT_QSORT( icvSortDistances, int, CV_LT );
 
 bool CvModelEstimator2::runLMeDS( const CvMat* m1, const CvMat* m2, CvMat* model,
                                   CvMat* mask, double confidence, int maxIters )
@@ -424,7 +424,7 @@ bool CvModelEstimator2::checkSubset( const CvMat* m, int count )
 class CvHomographyEstimator : public CvModelEstimator2
 {
 public:
-    CvHomographyEstimator( int modelPoints );
+    explicit CvHomographyEstimator( int modelPoints );
 
     virtual int runKernel( const CvMat* m1, const CvMat* m2, CvMat* model );
     virtual bool refine( const CvMat* m1, const CvMat* m2,
@@ -658,7 +658,7 @@ cvFindHomography( const CvMat* objectPoints, const CvMat* imagePoints,
 class CvFMEstimator : public CvModelEstimator2
 {
 public:
-    CvFMEstimator( int _modelPoints );
+    explicit CvFMEstimator( int _modelPoints );
 
     virtual int runKernel( const CvMat* m1, const CvMat* m2, CvMat* model );
     virtual int run7Point( const CvMat* m1, const CvMat* m2, CvMat* model );

@@ -51,7 +51,7 @@
 #include "utils.h"
 #include "bitstrm.h"
 
-#define  RBS_BAD_HEADER     -125  /* invalid image header */
+#define  RBS_BAD_HEADER     (-125)  /* invalid image header */
 #define  BAD_HEADER_ERR()   goto bad_header_exit
 
 #ifndef _MAX_PATH
@@ -64,7 +64,7 @@ class   GrFmtReader
 {
 public:
     
-    GrFmtReader( const char* filename );
+    explicit GrFmtReader( const char* filename );
     virtual ~GrFmtReader();
 
     int   GetWidth()  { return m_width; };
@@ -95,7 +95,7 @@ class   GrFmtWriter
 {
 public:
 
-    GrFmtWriter( const char* filename );
+    explicit GrFmtWriter( const char* filename );
     virtual ~GrFmtWriter() {};
     virtual bool  IsFormatSupported( int depth );
     virtual bool  WriteImage( const uchar* data, int step,

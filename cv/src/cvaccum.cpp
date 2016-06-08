@@ -43,7 +43,7 @@
 
 #define  ICV_DEF_ACC_FUNC( name, srctype, dsttype, cvtmacro )           \
 IPCVAPI_IMPL( CvStatus,                                                 \
-name,( const srctype *src, int srcstep, dsttype *dst,                   \
+name,( const srctype *src, int srcstep, dsttype *dst,                    /* NOLINT */ \
        int dststep, CvSize size ), (src, srcstep, dst, dststep, size )) \
                                                                         \
 {                                                                       \
@@ -81,7 +81,7 @@ ICV_DEF_ACC_FUNC( icvAddSquare_32f_C1IR, float, float, CV_SQR )
 #define  ICV_DEF_ACCPROD_FUNC( flavor, srctype, dsttype, cvtmacro )         \
 IPCVAPI_IMPL( CvStatus, icvAddProduct_##flavor##_C1IR,                      \
 ( const srctype *src1, int step1, const srctype *src2, int step2,           \
-  dsttype *dst, int dststep, CvSize size ),                                 \
+  dsttype *dst, int dststep, CvSize size ),                                  /* NOLINT */ \
  (src1, step1, src2, step2, dst, dststep, size) )                           \
 {                                                                           \
     step1 /= sizeof(src1[0]);                                               \
@@ -116,7 +116,7 @@ ICV_DEF_ACCPROD_FUNC( 32f, float, float, CV_NOP )
 
 #define  ICV_DEF_ACCWEIGHT_FUNC( flavor, srctype, dsttype, cvtmacro )   \
 IPCVAPI_IMPL( CvStatus, icvAddWeighted_##flavor##_C1IR,                 \
-( const srctype *src, int srcstep, dsttype *dst, int dststep,           \
+( const srctype *src, int srcstep, dsttype *dst, int dststep,            /* NOLINT */ \
   CvSize size, dsttype alpha ), (src, srcstep, dst, dststep, size, alpha) )\
 {                                                                       \
     dsttype beta = (dsttype)(1 - alpha);                                \
@@ -152,7 +152,7 @@ ICV_DEF_ACCWEIGHT_FUNC( 32f, float, float, CV_NOP )
 #define  ICV_DEF_ACCMASK_FUNC_C1( name, srctype, dsttype, cvtmacro )    \
 IPCVAPI_IMPL( CvStatus,                                                 \
 name,( const srctype *src, int srcstep, const uchar* mask, int maskstep,\
-       dsttype *dst, int dststep, CvSize size ),                        \
+       dsttype *dst, int dststep, CvSize size ),                         /* NOLINT */ \
        (src, srcstep, mask, maskstep, dst, dststep, size ))             \
 {                                                                       \
     srcstep /= sizeof(src[0]);                                          \
@@ -188,7 +188,7 @@ ICV_DEF_ACCMASK_FUNC_C1( icvAddSquare_32f_C1IMR, float, float, CV_SQR )
 #define  ICV_DEF_ACCPRODUCTMASK_FUNC_C1( flavor, srctype, dsttype, cvtmacro )  \
 IPCVAPI_IMPL( CvStatus, icvAddProduct_##flavor##_C1IMR,                 \
 ( const srctype *src1, int step1, const srctype* src2, int step2,       \
-  const uchar* mask, int maskstep, dsttype *dst, int dststep, CvSize size ),\
+  const uchar* mask, int maskstep, dsttype *dst, int dststep, CvSize size ), /* NOLINT */ \
   (src1, step1, src2, step2, mask, maskstep, dst, dststep, size ))      \
 {                                                                       \
     step1 /= sizeof(src1[0]);                                           \
@@ -222,7 +222,7 @@ ICV_DEF_ACCPRODUCTMASK_FUNC_C1( 32f, float, float, CV_NOP )
 #define  ICV_DEF_ACCWEIGHTMASK_FUNC_C1( flavor, srctype, dsttype, cvtmacro ) \
 IPCVAPI_IMPL( CvStatus, icvAddWeighted_##flavor##_C1IMR,                \
 ( const srctype *src, int srcstep, const uchar* mask, int maskstep,     \
-  dsttype *dst, int dststep, CvSize size, dsttype alpha ),              \
+  dsttype *dst, int dststep, CvSize size, dsttype alpha ),               /* NOLINT */ \
   (src, srcstep, mask, maskstep, dst, dststep, size, alpha ))           \
 {                                                                       \
     dsttype beta = (dsttype)(1 - alpha);                                \
@@ -256,7 +256,7 @@ ICV_DEF_ACCWEIGHTMASK_FUNC_C1( 32f, float, float, CV_NOP )
 #define  ICV_DEF_ACCMASK_FUNC_C3( name, srctype, dsttype, cvtmacro )    \
 IPCVAPI_IMPL( CvStatus,                                                 \
 name,( const srctype *src, int srcstep, const uchar* mask, int maskstep,\
-       dsttype *dst, int dststep, CvSize size ),                        \
+       dsttype *dst, int dststep, CvSize size ),                         /* NOLINT */ \
        (src, srcstep, mask, maskstep, dst, dststep, size ))             \
 {                                                                       \
     srcstep /= sizeof(src[0]);                                          \
@@ -292,7 +292,7 @@ ICV_DEF_ACCMASK_FUNC_C3( icvAddSquare_32f_C3IMR, float, float, CV_SQR )
 #define  ICV_DEF_ACCPRODUCTMASK_FUNC_C3( flavor, srctype, dsttype, cvtmacro )  \
 IPCVAPI_IMPL( CvStatus, icvAddProduct_##flavor##_C3IMR,                 \
 ( const srctype *src1, int step1, const srctype* src2, int step2,       \
-  const uchar* mask, int maskstep, dsttype *dst, int dststep, CvSize size ),\
+  const uchar* mask, int maskstep, dsttype *dst, int dststep, CvSize size ), /* NOLINT */ \
   (src1, step1, src2, step2, mask, maskstep, dst, dststep, size ))      \
 {                                                                       \
     step1 /= sizeof(src1[0]);                                           \
@@ -327,7 +327,7 @@ ICV_DEF_ACCPRODUCTMASK_FUNC_C3( 32f, float, float, CV_NOP )
 #define  ICV_DEF_ACCWEIGHTMASK_FUNC_C3( flavor, srctype, dsttype, cvtmacro ) \
 IPCVAPI_IMPL( CvStatus, icvAddWeighted_##flavor##_C3IMR,                \
 ( const srctype *src, int srcstep, const uchar* mask, int maskstep,     \
-  dsttype *dst, int dststep, CvSize size, dsttype alpha ),              \
+  dsttype *dst, int dststep, CvSize size, dsttype alpha ),               /* NOLINT */ \
   (src, srcstep, mask, maskstep, dst, dststep, size, alpha ))           \
 {                                                                       \
     dsttype beta = (dsttype)(1 - alpha);                                \

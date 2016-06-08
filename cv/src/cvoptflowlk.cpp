@@ -51,7 +51,7 @@ typedef struct
 icvDerProduct;
 
 
-#define CONV( A, B, C)  ((float)( A +  (B<<1)  + C ))
+#define CONV( A, B, C)  ((float)( (A) +  ((B)<<1)  + (C) ))
 /*F///////////////////////////////////////////////////////////////////////////////////////
 //    Name: icvCalcOpticalFlowLK_8u32fR ( Lucas & Kanade method )
 //    Purpose: calculate Optical flow for 2 images using Lucas & Kanade algorithm

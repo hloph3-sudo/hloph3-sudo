@@ -454,7 +454,7 @@ inline CvBlob cvBlob(float x,float y, float w, float h)
 class CV_EXPORTS CvBlobSeq
 {
 public:
-    CvBlobSeq(int BlobSize = sizeof(CvBlob))
+    explicit CvBlobSeq(int BlobSize = sizeof(CvBlob))
     {
         m_pMem = cvCreateMemStorage();
         m_pSeq = cvCreateSeq(0,sizeof(CvSeq),BlobSize,m_pMem);
@@ -547,7 +547,7 @@ struct CvBlobTrack
 class CV_EXPORTS CvBlobTrackSeq
 {
 public:
-    CvBlobTrackSeq(int TrackSize = sizeof(CvBlobTrack))
+    explicit CvBlobTrackSeq(int TrackSize = sizeof(CvBlobTrack))
     {
         m_pMem = cvCreateMemStorage();
         m_pSeq = cvCreateSeq(0,sizeof(CvSeq),TrackSize,m_pMem);
@@ -661,7 +661,7 @@ CV_INLINE CvDetectedBlob cvDetectedBlob( float x, float y, float w, float h, int
 class CV_EXPORTS CvObjectDetector
 {
 public:
-    CvObjectDetector( const char* /*detector_file_name*/ = 0 ) {};
+    explicit CvObjectDetector( const char* /*detector_file_name*/ = 0 ) {};
     
     ~CvObjectDetector() {};
 

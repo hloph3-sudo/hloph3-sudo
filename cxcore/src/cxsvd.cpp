@@ -50,12 +50,12 @@
     double* _x = (x);                  \
     double* _y = (y);                  \
                                        \
-    for( _i = 0; _i < n; _i++ )        \
+    for( _i = 0; _i < (n); _i++ )      \
     {                                  \
         double t0 = _x[_i];            \
         double t1 = _y[_i];            \
-        _x[_i] = t0*c + t1*s;          \
-        _y[_i] = -t0*s + t1*c;         \
+        _x[_i] = t0*(c) + t1*(s);      \
+        _y[_i] = -t0*(s) + t1*(c);     \
     }                                  \
 }
 
@@ -132,12 +132,12 @@ icvMatrAXPY3_64f( int m, int n, const double* x, int l, double* y, double h )
     float* _x = (x);                   \
     float* _y = (y);                   \
                                        \
-    for( _i = 0; _i < n; _i++ )        \
+    for( _i = 0; _i < (n); _i++ )      \
     {                                  \
         double t0 = _x[_i];            \
         double t1 = _y[_i];            \
-        _x[_i] = (float)(t0*c + t1*s); \
-        _y[_i] = (float)(-t0*s + t1*c);\
+        _x[_i] = (float)(t0*(c) + t1*(s)); \
+        _y[_i] = (float)(-t0*(s) + t1*(c));\
     }                                  \
 }
 

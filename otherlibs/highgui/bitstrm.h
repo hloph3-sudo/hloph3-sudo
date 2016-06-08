@@ -49,8 +49,8 @@
     #pragma warning( disable: 4711 4324 )
 #endif
 
-#define  RBS_THROW_EOS    -123  /* <end of stream> exception code */
-#define  RBS_THROW_FORB   -124  /* <forrbidden huffman code> exception code */
+#define  RBS_THROW_EOS    (-123)  /* <end of stream> exception code */
+#define  RBS_THROW_FORB   (-124)  /* <forrbidden huffman code> exception code */
 #define  RBS_HUFF_FORB    2047  /* forrbidden huffman code "value" */
 
 typedef unsigned char uchar;

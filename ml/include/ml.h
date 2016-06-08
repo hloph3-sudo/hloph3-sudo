@@ -564,7 +564,7 @@ struct CV_EXPORTS CvEMParams
         term_crit=cvTermCriteria( CV_TERMCRIT_ITER+CV_TERMCRIT_EPS, 100, FLT_EPSILON );
     }
 
-    CvEMParams( int _nclusters, int _cov_mat_type=1/*CvEM::COV_MAT_DIAGONAL*/,
+    explicit CvEMParams( int _nclusters, int _cov_mat_type=1/*CvEM::COV_MAT_DIAGONAL*/,
                 int _start_step=0/*CvEM::START_AUTO_STEP*/,
                 CvTermCriteria _term_crit=cvTermCriteria(CV_TERMCRIT_ITER+CV_TERMCRIT_EPS, 100, FLT_EPSILON),
                 const CvMat* _probs=0, const CvMat* _weights=0, const CvMat* _means=0, const CvMat** _covs=0 ) :
@@ -593,7 +593,7 @@ public:
     enum { START_E_STEP=1, START_M_STEP=2, START_AUTO_STEP=0 };
 
     CvEM();
-    CvEM( const CvMat* samples, const CvMat* sample_idx=0,
+    explicit CvEM( const CvMat* samples, const CvMat* sample_idx=0,
           CvEMParams params=CvEMParams(), CvMat* labels=0 );
 
     virtual ~CvEM();
@@ -647,7 +647,7 @@ struct CvPair32s32f
 
 
 #define CV_DTREE_CAT_DIR(idx,subset) \
-    (2*((subset[(idx)>>5]&(1 << ((idx) & 31)))==0)-1)
+    (2*(((subset)[(idx)>>5]&(1 << ((idx) & 31)))==0)-1)
 
 struct CvDTreeSplit
 {
@@ -1168,7 +1168,7 @@ class CV_EXPORTS CvANN_MLP : public CvStatModel
 {
 public:
     CvANN_MLP();
-    CvANN_MLP( const CvMat* _layer_sizes,
+    explicit CvANN_MLP( const CvMat* _layer_sizes,
                int _activ_func=SIGMOID_SYM,
                double _f_param1=0, double _f_param2=0 );
 
@@ -1180,7 +1180,7 @@ public:
 
     virtual int train( const CvMat* _inputs, const CvMat* _outputs,
                        const CvMat* _sample_weights, const CvMat* _sample_idx=0,
-                       CvANN_MLP_TrainParams _params = CvANN_MLP_TrainParams(),
+                       const CvANN_MLP_TrainParams& _params = CvANN_MLP_TrainParams(),
                        int flags=0 );
     virtual float predict( const CvMat* _inputs,
                            CvMat* _outputs ) const;

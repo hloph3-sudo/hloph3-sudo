@@ -64,7 +64,7 @@ class GrFmtSunRasterReader : public GrFmtReader
 {
 public:
 
-    GrFmtSunRasterReader( const char* filename );
+    explicit GrFmtSunRasterReader( const char* filename );
     ~GrFmtSunRasterReader();
 
     bool  ReadData( uchar* data, int step, int color );
@@ -87,7 +87,7 @@ class GrFmtSunRasterWriter : public GrFmtWriter
 {
 public:
     
-    GrFmtSunRasterWriter( const char* filename );
+    explicit GrFmtSunRasterWriter( const char* filename );
     ~GrFmtSunRasterWriter();
 
     bool  WriteImage( const uchar* data, int step,

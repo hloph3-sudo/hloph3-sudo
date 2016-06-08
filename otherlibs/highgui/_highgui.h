@@ -54,11 +54,11 @@
 
 /* Errors */
 #define HG_OK          0 /* Don't bet on it! */
-#define HG_BADNAME    -1 /* Bad window or file name */
-#define HG_INITFAILED -2 /* Can't initialize HigHGUI. Possibly, can't find vlgrfmts.dll */
-#define HG_WCFAILED   -3 /* Can't create a window */
-#define HG_NULLPTR    -4 /* The null pointer where it should not appear */
-#define HG_BADPARAM   -5
+#define HG_BADNAME    (-1) /* Bad window or file name */
+#define HG_INITFAILED (-2) /* Can't initialize HigHGUI. Possibly, can't find vlgrfmts.dll */
+#define HG_WCFAILED   (-3) /* Can't create a window */
+#define HG_NULLPTR    (-4) /* The null pointer where it should not appear */
+#define HG_BADPARAM   (-5)
 
 #define CV_WINDOW_MAGIC_VAL     0x00420042
 #define CV_TRACKBAR_MAGIC_VAL   0x00420043

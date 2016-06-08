@@ -112,9 +112,10 @@
 
 #ifndef CV_EXTERN_C_FUNCPTR
     #ifdef __cplusplus
-        #define CV_EXTERN_C_FUNCPTR(x) extern "C" { typedef x; }
+        /* NOLINT: clang-tidy adds parentheses around 'x'. */
+        #define CV_EXTERN_C_FUNCPTR(x) extern "C" { typedef x; } /* NOLINT */
     #else
-        #define CV_EXTERN_C_FUNCPTR(x) typedef x
+        #define CV_EXTERN_C_FUNCPTR(x) typedef x  /* NOLINT */
     #endif
 #endif
 
@@ -446,7 +447,7 @@ IplConvKernelFP;
     ((img) != NULL && ((const IplImage*)(img))->nSize == sizeof(IplImage))
 
 #define CV_IS_IMAGE(img) \
-    (CV_IS_IMAGE_HDR(img) && ((IplImage*)img)->imageData != NULL)
+    (CV_IS_IMAGE_HDR(img) && ((IplImage*)(img))->imageData != NULL)
 
 /* for storing double-precision
    floating point data in IplImage's */
@@ -1520,7 +1521,7 @@ CvSeqReader;
 /* assert gives some guarantee that <seq> parameter is valid */  \
 (   assert(sizeof((seq)->first[0]) == sizeof(CvSeqBlock) &&      \
     (seq)->elem_size == sizeof(elem_type)),                      \
-    (elem_type*)((seq)->first && (unsigned)index <               \
+    (elem_type*)((seq)->first && (unsigned)(index) <             \
     (unsigned)((seq)->first->count) ?                            \
     (seq)->first->data + (index) * sizeof(elem_type) :           \
     cvGetSeqElem( (CvSeq*)(seq), (index) )))
@@ -1531,7 +1532,7 @@ CvSeqReader;
 {                                                     \
     if( (writer).ptr >= (writer).block_max )          \
     {                                                 \
-        cvCreateSeqBlock( &writer);                   \
+        cvCreateSeqBlock( &(writer));                 \
     }                                                 \
     memcpy((writer).ptr, elem_ptr, (writer).seq->elem_size);\
     (writer).ptr += (writer).seq->elem_size;          \
@@ -1542,7 +1543,7 @@ CvSeqReader;
     assert( (writer).seq->elem_size == sizeof(elem)); \
     if( (writer).ptr >= (writer).block_max )          \
     {                                                 \
-        cvCreateSeqBlock( &writer);                   \
+        cvCreateSeqBlock( &(writer));                 \
     }                                                 \
     assert( (writer).ptr <= (writer).block_max - sizeof(elem));\
     memcpy((writer).ptr, &(elem), sizeof(elem));      \
@@ -1605,7 +1606,7 @@ CvSeqReader;
 {                                                      \
     assert( sizeof(pt1) == sizeof(CvPoint) &&          \
             sizeof(pt2) == sizeof(CvPoint) &&          \
-            reader.seq->elem_size == sizeof(CvPoint)); \
+            (reader).seq->elem_size == sizeof(CvPoint)); \
     (pt1) = CV_PREV_POINT( reader );                   \
     (pt2) = CV_CURRENT_POINT( reader );                \
     (reader).prev_elem = (reader).ptr;                 \

@@ -815,7 +815,7 @@ bool CvANN_MLP::prepare_to_train( const CvMat* _inputs, const CvMat* _outputs,
 
 int CvANN_MLP::train( const CvMat* _inputs, const CvMat* _outputs,
                       const CvMat* _sample_weights, const CvMat* _sample_idx,
-                      CvANN_MLP_TrainParams _params, int flags )
+                      const CvANN_MLP_TrainParams& _params, int flags )
 {
     const int MAX_ITER = 1000;
     const double DEFAULT_EPSILON = FLT_EPSILON;

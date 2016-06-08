@@ -1117,7 +1117,7 @@ cvEndFindContours( CvContourScanner * _scanner )
 
 #define ICV_SINGLE                  0
 #define ICV_CONNECTING_ABOVE        1
-#define ICV_CONNECTING_BELOW        -1
+#define ICV_CONNECTING_BELOW        (-1)
 #define ICV_IS_COMPONENT_POINT(val) ((val) != 0)
 
 #define CV_GET_WRITTEN_ELEM( writer ) ((writer).ptr - (writer).seq->elem_size)

@@ -977,7 +977,7 @@ icvEllipseEx( CvMat* img, CvPoint center, CvSize axes,
         int hline_j;                                         \
         for( hline_j = 0; hline_j < (pix_size); hline_j++ )  \
         {                                                    \
-            hline_ptr[hline_j] = ((uchar*)color)[hline_j];   \
+            hline_ptr[hline_j] = ((uchar*)(color))[hline_j]; \
         }                                                    \
     }                                                        \
 }
@@ -1419,7 +1419,7 @@ icvCircle( CvMat* img, CvPoint center, int radius, const void* color, int fill )
         center.y >= radius && center.y < size.height - radius;
 
     #define ICV_PUT_POINT( ptr, x )     \
-        CV_MEMCPY_CHAR( ptr + (x)*pix_size, color, pix_size );
+        CV_MEMCPY_CHAR( (ptr) + (x)*pix_size, color, pix_size );
 
     while( dx >= dy )
     {

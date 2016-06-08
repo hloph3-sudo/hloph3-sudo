@@ -58,7 +58,7 @@ class GrFmtBmpReader : public GrFmtReader
 {
 public:
     
-    GrFmtBmpReader( const char* filename );
+    explicit GrFmtBmpReader( const char* filename );
     ~GrFmtBmpReader();
     
     bool  ReadData( uchar* data, int step, int color );
@@ -80,7 +80,7 @@ class GrFmtBmpWriter : public GrFmtWriter
 {
 public:
     
-    GrFmtBmpWriter( const char* filename );
+    explicit GrFmtBmpWriter( const char* filename );
     ~GrFmtBmpWriter();
     
     bool  WriteImage( const uchar* data, int step,

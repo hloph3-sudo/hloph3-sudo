@@ -307,7 +307,7 @@
 /////////////////////////////////////// exit macros //////////////////////////////////////
 
 #define ICV_MEAN_SDV_EXIT_COMMON()              \
-    scale = pix ? 1./pix : 0
+    (scale = pix ? 1./pix : 0)
 
 #define ICV_MEAN_SDV_EXIT_CN( total, sqtotal, idx ) \
     ICV_MEAN_SDV_EXIT_COMMON();                 \
