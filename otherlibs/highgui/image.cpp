@@ -106,7 +106,7 @@ void  CvvImage::CopyOf( CvvImage& image, int desired_color )
 
 #define HG_IS_IMAGE(img)                                                  \
     ((img) != 0 && ((const IplImage*)(img))->nSize == sizeof(IplImage) && \
-    ((IplImage*)img)->imageData != 0)
+    ((IplImage*)(img))->imageData != 0)
 
 
 void  CvvImage::CopyOf( IplImage* img, int desired_color )

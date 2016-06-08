@@ -1286,7 +1286,7 @@ icvDFT_32fc( const CvComplex32f* src, CvComplex32f* dst, int n,
      re(0), 0, re(1), im(1), ..., re(n/2-1), im((n+1)/2-1) [, re((n+1)/2), 0] */
 #define ICV_REAL_DFT( flavor, datatype )                                \
 static CvStatus CV_STDCALL                                              \
-icvRealDFT_##flavor( const datatype* src, datatype* dst,                \
+icvRealDFT_##flavor( const datatype* src, datatype* dst,   /* NOLINT */ \
                      int n, int nf, int* factors, const int* itab,      \
                      const CvComplex##flavor* wave, int tab_size,       \
                      const void* spec, CvComplex##flavor* buf,          \
@@ -1405,7 +1405,7 @@ finalize:                                                               \
       re(0), 0, re(1), im(1), ..., re(n/2-1), im((n+1)/2-1) [, re((n+1)/2), 0] */
 #define ICV_CCS_IDFT( flavor, datatype )                                \
 static CvStatus CV_STDCALL                                              \
-icvCCSIDFT_##flavor( const datatype* src, datatype* dst,                \
+icvCCSIDFT_##flavor( const datatype* src, datatype* dst,  /* NOLINT */  \
                      int n, int nf, int* factors, const int* itab,      \
                      const CvComplex##flavor* wave, int tab_size,       \
                      const void* spec, CvComplex##flavor* buf,          \
@@ -2399,8 +2399,8 @@ cvMulSpectrums( const CvArr* srcAarr, const CvArr* srcBarr,
 */
 #define ICV_DCT_FWD( flavor, datatype )                                 \
 static CvStatus CV_STDCALL                                              \
-icvDCT_fwd_##flavor( const datatype* src, int src_step, datatype* dft_src,\
-                     datatype* dft_dst, datatype* dst, int dst_step,    \
+icvDCT_fwd_##flavor( const datatype* src, int src_step, datatype* dft_src, /* NOLINT */ \
+                     datatype* dft_dst, datatype* dst, int dst_step,       /* NOLINT */ \
                      int n, int nf, int* factors, const int* itab,      \
                      const CvComplex##flavor* dft_wave,                 \
                      const CvComplex##flavor* dct_wave,                 \
@@ -2410,7 +2410,7 @@ icvDCT_fwd_##flavor( const datatype* src, int src_step, datatype* dft_src,\
                                                                         \
     src_step /= sizeof(src[0]);                                         \
     dst_step /= sizeof(dst[0]);                                         \
-    datatype* dst1 = dst + (n-1)*dst_step;                              \
+    datatype* dst1 = dst + (n-1)*dst_step;        /* NOLINT */          \
                                                                         \
     if( n == 1 )                                                        \
     {                                                                   \
@@ -2446,8 +2446,8 @@ icvDCT_fwd_##flavor( const datatype* src, int src_step, datatype* dft_src,\
 
 #define ICV_DCT_INV( flavor, datatype )                                 \
 static CvStatus CV_STDCALL                                              \
-icvDCT_inv_##flavor( const datatype* src, int src_step, datatype* dft_src,\
-                     datatype* dft_dst, datatype* dst, int dst_step,    \
+icvDCT_inv_##flavor( const datatype* src, int src_step, datatype* dft_src, /* NOLINT */ \
+                     datatype* dft_dst, datatype* dst, int dst_step,       /* NOLINT */ \
                      int n, int nf, int* factors, const int* itab,      \
                      const CvComplex##flavor* dft_wave,                 \
                      const CvComplex##flavor* dct_wave,                 \

@@ -100,13 +100,14 @@
     }
 
 
+// NOLINT: clang-tidy adds parentheses around 'dsttype'.
 #define  ICV_DEF_LUT_FUNC_8U_CN( flavor, dsttype, cn )      \
 CvStatus CV_STDCALL icvLUT_Transform8u_##flavor##_C##cn##R( \
     const uchar* src, int srcstep,                          \
-    dsttype* dst, int dststep, CvSize size,                 \
+    dsttype* dst, int dststep, CvSize size,    /* NOLINT */ \
     const dsttype* lut )                                    \
 {                                                           \
-    size.width *= cn;                                       \
+    size.width *= (cn);                                     \
     dststep /= sizeof(dst[0]);                              \
     for( ; size.height--; src += srcstep, dst += dststep )  \
     {                                                       \
@@ -132,7 +133,7 @@ ICV_DEF_LUT_FUNC_8U_CN( 8u, uchar, 4 )
 static CvStatus CV_STDCALL                                  \
 icvLUT_Transform8u_##flavor##_CnR(                          \
     const uchar* src, int srcstep,                          \
-    dsttype* dst, int dststep, CvSize size,                 \
+    dsttype* dst, int dststep, CvSize size,    /* NOLINT */ \
     const dsttype* _lut, int cn )                           \
 {                                                           \
     int max_block_size = (1 << 10)*cn;                      \

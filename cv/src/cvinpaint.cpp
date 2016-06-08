@@ -702,23 +702,23 @@ icvNSInpaintFMM(const CvMat *f, CvMat *t, CvMat *out, int range, CvPriorityQueue
 
 #define SET_BORDER1_C1(image,type,value) {\
       int i,j;\
-      for(j=0; j<image->cols; j++) {\
-         CV_MAT_ELEM(*image,type,0,j) = value;\
+      for(j=0; j<(image)->cols; j++) {\
+         CV_MAT_ELEM(*(image),type,0,j) = value;\
       }\
-      for (i=1; i<image->rows-1; i++) {\
-         CV_MAT_ELEM(*image,type,i,0) = CV_MAT_ELEM(*image,type,i,image->cols-1) = value;\
+      for (i=1; i<(image)->rows-1; i++) {\
+         CV_MAT_ELEM(*(image),type,i,0) = CV_MAT_ELEM(*(image),type,i,(image)->cols-1) = value;\
       }\
-      for(j=0; j<image->cols; j++) {\
-         CV_MAT_ELEM(*image,type,erows-1,j) = value;\
+      for(j=0; j<(image)->cols; j++) {\
+         CV_MAT_ELEM(*(image),type,erows-1,j) = value;\
       }\
    }
 
 #define COPY_MASK_BORDER1_C1(src,dst,type) {\
       int i,j;\
-      for (i=0; i<src->rows; i++) {\
-         for(j=0; j<src->cols; j++) {\
-            if (CV_MAT_ELEM(*src,type,i,j)!=0)\
-               CV_MAT_ELEM(*dst,type,i+1,j+1) = INSIDE;\
+      for (i=0; i<(src)->rows; i++) {\
+         for(j=0; j<(src)->cols; j++) {\
+            if (CV_MAT_ELEM(*(src),type,i,j)!=0)\
+               CV_MAT_ELEM(*(dst),type,i+1,j+1) = INSIDE;\
          }\
       }\
    }

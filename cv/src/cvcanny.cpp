@@ -151,7 +151,7 @@ cvCanny( const void* srcarr, void* dstarr,
     */
 
     #define CANNY_PUSH(d)    *(d) = (uchar)2, *stack_top++ = (d)
-    #define CANNY_POP(d)     (d) = *--stack_top
+    #define CANNY_POP(d)     ((d) = *--stack_top)
 
     mag_row = cvMat( 1, size.width, CV_32F );
 

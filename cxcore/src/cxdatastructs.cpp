@@ -58,7 +58,7 @@ cvAlignLeft( int size, int align )
 #define CV_SWAP_ELEMS(a,b,elem_size)  \
 {                                     \
     int k;                            \
-    for( k = 0; k < elem_size; k++ )  \
+    for( k = 0; k < (elem_size); k++ )  \
     {                                 \
         char t0 = (a)[k];             \
         char t1 = (b)[k];             \

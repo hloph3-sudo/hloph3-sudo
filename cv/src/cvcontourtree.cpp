@@ -42,8 +42,8 @@
 
 #define CV_MATCH_CHECK( status, cvFun )                                    \
   {                                                                        \
-    status = cvFun;                                                        \
-    if( status != CV_OK )                                                  \
+    (status) = cvFun;                                                      \
+    if( (status) != CV_OK )                                                \
      goto M_END;                                                           \
   }
 

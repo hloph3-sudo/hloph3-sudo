@@ -172,7 +172,7 @@ CvFileStorage;
 #define CV_CHECK_OUTPUT_FILE_STORAGE(fs)                \
 {                                                       \
     CV_CHECK_FILE_STORAGE(fs);                          \
-    if( !fs->write_mode )                               \
+    if( !(fs)->write_mode )                               \
         CV_ERROR( CV_StsError, "The file storage is opened for reading" ); \
 }
 
