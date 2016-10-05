@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df3014eb_b2d638bb",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2016-10-05T22:16:57Z",
+      "side": 1,
+      "message": "Perhaps define a variable here, so that this can be updated for all the targets below? Otherwise, you should really mention the bug/number in all locations.",
+      "revId": "e05232afa95953ea0678cb9fbee6f13a3cfc28f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
